@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pilot OS: Rent a Phone Online</title>
+<meta name="description" content="Rent a phone online with Pilot OS. Real iPhones by the month, used from your browser for calls, texts, email and automations, or as a replacement while yours is fixed.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--f:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;--bg:#fff;--alt:#f5f5f7;--panel:#fff;--line:#d2d2d7;--ink:#1d1d1f;--mute:#6e6e73;--cy:#0071e3;--link:#0066cc;--on:#fff;--lime:#34c759}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3,.num{font-family:var(--f);font-weight:500;letter-spacing:-.015em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,52px)}h2{font-size:clamp(32px,4.2vw,46px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.band{padding:clamp(56px,7vw,100px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.logo b{color:var(--cy);font-weight:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:0;font-weight:600;text-decoration:none;background:#e8e8ed;color:var(--ink)}
+.btn:hover{background:#dcdce1}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #86868b}.btn.alt:hover{background:#e8e8ed}
+.btn.go{background:var(--cy);color:var(--on)}.btn.go:hover{background:#0077ed}
+/* nav */
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header nav{display:flex;align-items:center;gap:26px;height:68px;padding:0 max(16px,calc((100vw - 1200px)/2),4vw)}
+.logo{display:flex;align-items:center;gap:10px;font:600 20px var(--f);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav a.l{text-decoration:none;font-weight:500;padding:10px 0}nav a.l:hover{text-decoration:underline;text-underline-offset:5px}
+nav .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+.logo svg{flex:none}
+@media(max-width:800px){nav a.l:not(.in){display:none}header nav{gap:18px}}
+@media(max-width:420px){header nav{gap:14px}.logo{font-size:17px;gap:8px}nav .btn{padding:0 15px;font-size:15px}nav .lg{display:none}.cta .btn{padding:0 15px;flex:1}}
+/* hero */
+.hero{padding-top:clamp(30px,4vw,54px);padding-bottom:0}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 56px;align-items:center;margin-bottom:34px}
+.intro p{font-size:18px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px}.pick span{grid-column:1/-1;font-weight:600}.pick button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font:500 21px var(--f)}.pick button:hover{border-color:var(--cy)}.pick button[aria-pressed=true]{background:var(--cy);border-color:var(--cy);color:var(--on)}
+.hero{background:radial-gradient(900px 420px at 70% 12%,#12303c,transparent),linear-gradient(#141c28 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,#141c28 1px,transparent 1px) 0 0/56px 100%,var(--bg)}
+.dash{background:var(--alt);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden}
+.wbar{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);background:var(--panel);font-size:15px;color:var(--mute)}.wbar .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:15px}
+.cluster{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);padding:clamp(16px,2.6vw,32px) clamp(14px,2.6vw,32px) 0}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.6vw,20px);height:clamp(230px,31vw,390px);overflow:hidden;padding-top:3px}
+.four .ph>div{transition:box-shadow .3s}.four .ph.up>div{box-shadow:inset 0 0 0 1.8cqw var(--cy)}
+.gauges{display:grid;gap:14px;align-content:start}.gauge{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);color:var(--mute);font-size:14px}.gauge b{display:block;font:600 32px/1.2 var(--f);color:var(--ink);margin:4px 0 10px}.gauge i{display:block;height:6px;border-radius:6px;background:linear-gradient(var(--cy),var(--cy)) 0/var(--v) 100% no-repeat #e8e8ed;transition:background-size .5s}
+/* phone */
+.ph{container-type:inline-size;aspect-ratio:9/19.2;position:relative;width:100%}
+.ph>div{position:absolute;inset:0;border-radius:17cqw;background:#050505;padding:3.4cqw;box-shadow:inset 0 0 0 .5cqw #c3c8cd,inset 0 0 0 1.3cqw #6d747b,inset 0 0 0 1.9cqw #1b1d20}
+.ph>div::before,.ph>div::after{content:"";position:absolute;width:1.3cqw;background:#7d848b;border-radius:1cqw}
+.ph>div::before{left:-1.1cqw;top:39cqw;height:8cqw;box-shadow:0 14cqw #7d848b,0 21cqw #7d848b,0 29cqw #7d848b,0 36cqw #7d848b}.ph>div::after{right:-1.1cqw;top:52cqw;height:24cqw}
+.scr{--b:#007aff;height:100%;border-radius:13.6cqw;overflow:hidden;position:relative;background:#fff;color:#000;padding:15cqw 5cqw 8cqw;font-size:5cqw;line-height:1.3;text-align:left;display:flex;flex-direction:column}
+.scr>*{flex:none}
+.scr::before{content:"";position:absolute;z-index:2;top:3.4cqw;left:50%;width:28cqw;height:8cqw;margin-left:-14cqw;border-radius:9cqw;background:#000}
+.scr::after{content:"";position:absolute;z-index:3;bottom:1.9cqw;left:32%;width:36%;height:1.2cqw;border-radius:2cqw;background:currentColor}
+.scr .t{position:absolute;top:4.3cqw;left:9.5cqw;font-weight:600;font-size:5cqw}.scr .sb{position:absolute;top:5cqw;right:7.5cqw;width:18cqw}
+.scr button{all:unset;box-sizing:border-box;cursor:pointer}.scr button:focus-visible{outline:2px solid var(--b);outline-offset:1px;border-radius:2cqw}
+.scr small{font-size:4.1cqw;color:#8a8a8e;font-weight:400}.scr b.h{display:block;font-size:9cqw;line-height:1.12;font-weight:700;letter-spacing:-.01em;margin:1.4cqw 0 2.6cqw;overflow-wrap:anywhere}
+.scr.gr{background:#f2f2f7}.scr .bk{color:var(--b);display:flex;align-items:center;gap:1.4cqw;height:9cqw;align-self:flex-start}.scr .bk svg{width:3cqw}
+.sf{background:#7676801f;border-radius:3cqw;padding:1.9cqw 3cqw;color:#6c6c70;margin-bottom:2.4cqw;display:flex;gap:2cqw;align-items:center}.sf svg{width:4.2cqw}
+.li{display:flex;gap:3cqw;align-items:center;padding:2.5cqw 0;border-bottom:.3cqw solid #c6c6c8}.li>span{flex:1;overflow-wrap:anywhere}.li strong{font-weight:600;display:block}.li small{display:block}.li>small{flex:none}
+.av{flex:none;width:10cqw;height:10cqw;border-radius:50%;background:linear-gradient(#a5abb9,#858994);color:#fff;display:grid;place-items:center;font-size:4cqw;font-weight:600}
+.box2{background:#fff;border-radius:5cqw;padding:0 4cqw;margin-bottom:4cqw}.box2 .li:last-child{border:0}.sic{flex:none;width:7.4cqw;height:7.4cqw;border-radius:1.9cqw;display:grid;place-items:center}.sic svg{width:5cqw}
+.ck{flex:none;width:6cqw;height:6cqw;border-radius:50%;border:.5cqw solid #c7c7cc;display:grid;place-items:center;font-size:4cqw;line-height:1;color:#fff}.ok .ck{background:var(--b);border-color:var(--b)}.now .ck{border:1.7cqw solid var(--b)}
+.scr .cta2{display:block;width:100%;text-align:center;border-radius:4cqw;padding:3.2cqw;margin-top:3cqw;background:var(--b);color:#fff;font-weight:600}.scr .cta2.gn{background:#248a3d}
+.tb{position:absolute;inset:auto 0 0;height:20cqw;padding:2cqw 2cqw 0;display:flex;justify-content:space-around;background:#f9f9f9;border-top:.3cqw solid #c6c6c8;font-size:3.1cqw;color:#7c7c80;text-align:center}.tb svg{display:block;width:7cqw;margin:0 auto .6cqw}.tb .on{color:var(--b)}
+.mh{margin:-1cqw -5cqw 3cqw;padding:0 4cqw 2.4cqw;background:#f9f9f9;border-bottom:.3cqw solid #c6c6c8;position:relative;text-align:center;box-shadow:0 -16cqw 0 16cqw #f9f9f9;clip-path:inset(-16cqw 0 0)}.mh .bk{position:absolute;left:4cqw;top:2cqw}.mh .av{width:13cqw;height:13cqw;margin:0 auto .8cqw;font-size:5.4cqw}.scr>.t,.scr>.sb{z-index:2}
+.bub{align-self:flex-start;max-width:76%;background:#e9e9eb;border-radius:5cqw 5cqw 5cqw 1.4cqw;padding:2.4cqw 3.8cqw;margin-bottom:2cqw;overflow-wrap:anywhere}.bub.me{align-self:flex-end;background:#007aff;color:#fff;border-radius:5cqw 5cqw 1.4cqw}
+.mid{text-align:center;margin-bottom:2.4cqw}.cmp2{position:absolute;inset:auto 0 0;background:#fff;padding:2cqw 4cqw 7cqw;display:flex;gap:2.4cqw;align-items:flex-end}.cmp2 i{flex:none;width:8.6cqw;height:8.6cqw;border-radius:50%;background:#e9e9eb;color:#5c5c61;display:grid;place-items:center;font:400 6.4cqw/1 var(--f)}.cmp2 span{flex:1;border:.3cqw solid #c7c7cc;border-radius:5cqw;padding:1.3cqw 3.6cqw;color:#8a8a8e;overflow-wrap:anywhere}.cmp2 .dr{color:#000}
+.scr.call{background:radial-gradient(120% 60% at 20% 0,#5a6b7f,transparent),linear-gradient(#36424f,#12171d);color:#fff;text-align:center;padding-top:22cqw}.call strong{font-size:10cqw;font-weight:600;line-height:1.15}.call small{color:#d5dae0;font-size:5cqw}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4.4cqw 3cqw;margin-top:auto;font-size:3.9cqw}.pad i{display:grid;place-items:center;width:18.5cqw;height:18.5cqw;margin:0 auto 1cqw;border-radius:50%;background:#ffffff2e}.pad svg{width:8.4cqw}
+.call .nx{margin:5cqw auto 0;background:#ffffff2e;border-radius:9cqw;padding:2.6cqw 6cqw;font-weight:600}.scr.call .end{width:18.5cqw;height:18.5cqw;border-radius:50%;background:#ff3b30;margin:4cqw auto 4cqw;display:grid;place-items:center}.call .end svg{width:10cqw;transform:rotate(135deg)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:3cqw;row-gap:1cqw}.wk small{font-size:3.3cqw}.wk b{font-weight:400;width:8.6cqw;height:8.6cqw;margin:auto;display:grid;place-items:center}.wk .on{background:#ff3b30;color:#fff;border-radius:50%;font-weight:600}
+.hr{display:grid;grid-template-columns:12cqw 1fr;height:16cqw}.hr small{margin-top:-2.4cqw;font-size:3.5cqw}.hr div{border-top:.3cqw solid #d8d8dc}.hr .ev{margin:.6cqw 0;border:0;border-left:1cqw solid #007aff;border-radius:1.6cqw;background:#d9ebff;color:#004a99;padding:1.2cqw 2.4cqw;font-weight:600;font-size:4.2cqw}.hr .ev.g{border-color:#34c759;background:#dcf6e3;color:#17602a}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;margin:0 -5cqw}.pg svg{display:block;width:100%}
+.scr.off{background:#000;color:#000}.scr.off::before,.scr.off::after{background:#0b0b0c}
+.wall,.scr.home,.scr.lock{background:radial-gradient(90% 40% at 100% 30%,#ff9d6c,transparent),radial-gradient(100% 45% at 0 55%,#6a5cff,transparent),radial-gradient(120% 45% at 80% 100%,#0a84ff,transparent),linear-gradient(#3c2a78,#122a6b);color:#fff}
+.scr.home{padding:16cqw 6cqw 4cqw}.scr.home::after{display:none}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:5cqw;margin-bottom:5cqw}.wg>div{aspect-ratio:1;border-radius:7cqw;padding:3.6cqw;overflow:hidden;line-height:1.2;font-size:4.3cqw}.wg .w1{background:#fff;color:#000}.wg .w1 b{display:block;color:#ff3b30;font-size:3.7cqw}.wg .w1 strong{display:block;font-size:11.5cqw;font-weight:400;line-height:1.05}.wg .w1 em{font-style:normal;display:block;margin-top:2.6cqw;border-left:.9cqw solid #34c759;padding-left:1.8cqw;font-size:3.7cqw;font-weight:600}.wg .w2{background:linear-gradient(#2f7fd6,#7db8ee)}.wg .w2 strong{display:block;font-size:12.5cqw;font-weight:300;line-height:1.1}
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4.4cqw 5.4cqw}
+.apps button{min-width:0;text-align:center;font-size:3.5cqw;line-height:1.2;color:#fff;font-weight:500;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
+.apps button:focus-visible{outline-color:#fff}.apps svg{display:block;width:100%;margin:0 0 1cqw;border-radius:24%}
+.srch{margin:auto auto 3.4cqw;background:#ffffff38;border-radius:9cqw;padding:1.2cqw 4.6cqw;font-size:4cqw;font-weight:500}
+.dock{margin:0 -3.4cqw;background:#ffffff47;border-radius:10cqw;padding:3.6cqw}.dock button{font-size:0}.dock svg{margin:0}
+.scr.lock{text-align:center;padding-top:19cqw;font-size:5.8cqw;font-weight:600}.lock strong{display:block;font-size:27cqw;line-height:1;font-weight:600;letter-spacing:-.03em}.lk{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 5cqw 3cqw;font-size:4.2cqw;font-weight:500}.lk i{width:13cqw;height:13cqw;border-radius:50%;background:#0005;display:grid;place-items:center}.lk svg{width:6.4cqw}
+.scr.wx{background:linear-gradient(#2567b8,#6fb0ea);color:#fff}.wx .mid{font-size:7cqw}.wx .mid strong{display:block;font-size:22cqw;font-weight:200;line-height:1.05}.wx .mid small,.wx .li small{color:#fff}.wx .box2{background:#0b3f7a55}.wx .li{border-color:#ffffff40}.wx .bk,.dk .bk{--b:#fff}
+.scr.dk{background:#000;color:#fff}.dk .li{border-color:#38383a}.dk .li strong{font-size:11cqw;font-weight:200;flex:none;line-height:1.1}.dk .bk{color:#ff9f0a}.vf{flex:1;margin:0 -5cqw 4cqw;background:linear-gradient(#0000 47%,#2c2c2e 47% 53%,#0000 53%),repeating-linear-gradient(90deg,#1c1c1e 0 14cqw,#2c2c2e 14cqw 16cqw)}.sh2{width:17cqw;height:17cqw;border-radius:50%;background:#fff;border:1.2cqw solid #000;outline:1cqw solid #fff;margin:0 auto 7cqw}
+.duo{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 64px;margin-top:38px;align-items:stretch}
+.lead{background:var(--panel);border:1px solid #b8d6f5;border-radius:26px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}.lead h3{font-size:32px}
+.queue{margin:auto 0 0;padding:10px 0 0;list-style:none}.queue li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 16px;border-radius:10px}.queue li.on{background:var(--cy);color:var(--on);font-weight:600}
+.way{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}.way:last-child{border-bottom:1px solid var(--line)}.way h3{font-size:24px}.way p{grid-column:1}.way .btn{grid-column:2;grid-row:1/3}
+.auto{background:var(--alt);border-top:1px solid var(--line)}.auto>p{margin-top:16px;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+.flow label{position:relative;display:grid;gap:12px;background:#e8e8ed;border-radius:20px;padding:24px;font:500 22px var(--f)}
+.flow label:nth-child(2){background:var(--cy);color:var(--on)}
+.flow label:not(:last-child)::after{content:"";position:absolute;right:-26px;top:50%;width:14px;height:14px;border:solid #fff;border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow select{width:100%;min-height:50px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;font-family:var(--f);color-scheme:light}
+.runbar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:28px}.runbar p{flex:1 1 320px}
+.scr .cta2{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;border-radius:5cqw;padding:4cqw;margin-top:4cqw;background:#1f6fe5;color:#fff;font-weight:600;cursor:pointer}.scr .cta2.b{background:#e9ebec;color:#111}.scr .cta2:focus-visible{outline:2px solid #111;outline-offset:2px}
+.who{text-align:center;padding:5cqw 0 3cqw}.who strong{display:block;font-size:9.5cqw;line-height:1.15}.who em{font-style:normal;display:block}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+@media(max-width:640px){.flow{grid-template-columns:1fr}.flow label:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%) rotate(135deg)}.way{grid-template-columns:1fr}.way .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+/* console */
+.con{background:var(--alt);border-block:1px solid var(--line)}.head{display:grid;gap:14px;margin-bottom:34px}
+.deck{background:var(--panel);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:1.15fr 250px 1fr;gap:28px;padding:26px;align-items:start}
+.deck h3{font-size:18px;margin-bottom:14px}
+.rack{display:grid;gap:6px}
+.rack button{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:center;text-align:left;background:#e8e8ed;border:0;border-radius:11px;min-height:54px;padding:7px 14px;line-height:1.25}
+.rack button:hover{background:#dcdce1}.rack button[aria-pressed=true]{background:var(--cy);color:var(--on)}
+.rack small{display:block;font-size:14px;opacity:.78}.rack span:last-child{font-size:14px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--lime)}.dot.busy{background:#f5c563}.dot.off{background:none;box-shadow:inset 0 0 0 2px #86868b}
+.rack [aria-pressed=true] .dot.ready{background:var(--on)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.deck .k{min-height:46px;border-radius:11px;border:0;background:#e8e8ed;font-weight:600;color:#fff}.deck .k:hover{background:#dcdce1}.deck .k:disabled{opacity:.45;cursor:not-allowed}
+.deck .k.go{background:var(--cy);color:var(--on)}.deck .k.go:hover{background:#0077ed}
+.ctl{display:grid;gap:18px}.ctl label{display:grid;gap:6px;font-size:15px;color:var(--ink)}
+.ctl select,.ctl input[type=text]{width:100%;min-height:46px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:#fff;padding:0 12px;color-scheme:light}
+.ctl .chk{display:flex;align-items:center;gap:10px;min-height:44px}.chk input{width:21px;height:21px;accent-color:var(--cy)}
+.pair{display:grid;grid-template-columns:1fr auto;gap:8px}.pair .k{padding:0 16px}
+.log{margin:0;padding:0;list-style:none;font-size:15px;height:150px;overflow:auto;border-top:1px solid var(--line)}
+.log li{padding:7px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;color:var(--ink)}.log time{color:var(--mute)}
+.note{font-size:15px;color:var(--mute);margin-top:14px}
+@media(max-width:1020px){.deck{grid-template-columns:1fr 230px}.ctl{grid-column:1/-1}}
+@media(max-width:640px){.deck{grid-template-columns:1fr;padding:18px}.rack{display:flex;overflow-x:auto;padding:4px;margin:-4px}.rack button{flex:none;width:215px}.view{width:min(250px,100%);margin:auto}}
+/* spec */
+.spec{display:grid;grid-template-columns:1fr 1.35fr;gap:44px 72px}
+.spec dl{margin:0}.spec dl div{display:grid;grid-template-columns:190px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid var(--line)}
+.spec dt{font:500 20px/1.25 var(--f)}.spec dd{margin:0}
+.cmp{background:var(--alt);border-top:1px solid var(--line)}.cmp table{width:100%;border-collapse:collapse;margin-top:34px;table-layout:fixed}
+.cmp th,.cmp td{padding:17px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+.cmp thead th{border:0;font:500 19px/1.2 var(--f)}.cmp td:nth-child(2),.cmp thead th:nth-child(2){background:var(--cy);color:var(--on);font-weight:600}
+.cmp thead th:nth-child(2){border-radius:14px 14px 0 0}.cmp tbody tr:last-child td:nth-child(2){border-radius:0 0 14px 14px}
+/* price */
+.price{border-block:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:44px 64px;align-items:start}
+.pr p{margin-top:16px;font-size:18px}
+.tiers{margin-top:30px;display:grid;gap:4px}.tiers div{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-radius:10px;font-size:18px}
+.tiers .on{background:var(--cy);color:var(--on);font-weight:600}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e8e8ed;border-radius:12px;padding:4px;margin-bottom:24px}
+.seg button{min-height:44px;border:0;border-radius:9px;background:none;font-weight:600}.seg [aria-pressed=true]{background:var(--cy);color:var(--on)}
+.count{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center}
+.count button{height:56px;border-radius:50%;border:0;background:#e8e8ed;font-size:26px}.count button:hover{background:#dcdce1}
+.count .num{font-size:84px;line-height:1}.count small{font-size:16px;color:var(--mute)}
+input[type=range]{width:100%;height:44px;accent-color:var(--cy);margin:14px 0 8px}
+.sum{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);gap:12px}.sum.big{font:500 28px var(--f);align-items:baseline}
+.quote .btn{width:100%;margin-top:16px}.quote .msg{font-size:15px;color:var(--ink);margin-top:12px;min-height:46px}
+/* start + faq */
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps li{border-top:2px solid #86868b;padding-top:16px}.steps li:last-child{border-color:var(--cy)}.steps p{margin-top:8px}
+.faq{background:var(--alt);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.7fr;gap:30px 64px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:19px 0;font:500 20px/1.3 var(--f)}details p{padding:0 0 22px}
+footer{border-top:1px solid var(--line)}.foot{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+footer p{font-size:15px;color:var(--mute);margin-top:28px;max-width:80ch}
+@media(max-width:820px){.intro,.spec,.pr,.faq{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.cluster{grid-template-columns:minmax(0,1fr)}.four{height:200px;order:1}.gauges{grid-template-columns:1fr 1fr;gap:10px}.gauge{padding:12px}.gauge b{font-size:24px}
+.spec dl div{grid-template-columns:1fr}.cmp table{font-size:15px}.cmp th,.cmp td{padding:13px 8px}.cmp thead th{font-size:16px}.steps{grid-template-columns:1fr}.count .num{font-size:68px}}
+/* sign in + dashboard */
+[hidden]{display:none!important}
+.mono{font-family:var(--f)}
+.sign{min-height:100vh;min-height:100dvh;background:radial-gradient(900px 420px at 60% 0,#10212b,transparent),var(--bg);display:grid;place-content:center;justify-items:center;gap:24px;padding:32px 16px;grid-template-columns:minmax(0,440px)}
+.sign form{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,5vw,36px);display:grid;gap:14px;text-align:center}
+.sign h1{font-size:36px}.sign label{display:grid;gap:6px;text-align:left;font-size:15px}
+.dark input:not([type=checkbox]),.dark select,.dark textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px;font:16px/1.5 var(--f);color-scheme:light}
+.dark textarea{padding:12px 14px;resize:vertical}.dark ::placeholder{color:#6e6e73}.dark small{font-size:14px;color:var(--mute)}
+.app{min-height:100vh;background:var(--bg);display:grid;grid-template-columns:250px minmax(0,1fr)}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.sh{flex:none;display:flex;align-items:center;justify-content:space-between;margin:0 0 20px 8px}.side .logo{margin:0}
+#fold{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mute);display:grid;place-items:center}#fold:hover{color:var(--ink);border-color:var(--mute)}
+.side>a{display:flex;gap:14px;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid transparent;text-decoration:none;font-size:16px;color:var(--mute);white-space:nowrap}.side>a svg{flex:none;width:21px}
+.side>a:hover{color:var(--ink)}.side>a[aria-current]{background:linear-gradient(90deg,#1d4552,#16263a);color:var(--ink);font-weight:600;border-color:#b8d6f5}.side>a[aria-current] svg{color:var(--cy)}
+.side .me{margin-top:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;font-size:15px}.side .me div{display:flex;gap:11px;align-items:center;line-height:1.3}.side .me i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--cy);color:var(--on);display:grid;place-items:center;font:700 16px var(--f)}
+.slim{grid-template-columns:72px minmax(0,1fr)!important}.slim .side>a{justify-content:center;padding:0}.slim .side>a span,.slim .logo,.slim .side .me div,.slim .side .me .c span{display:none}.slim .sh{justify-content:center;margin-left:0}.slim .side .me{padding:0;border:0;background:none}
+.page{padding:clamp(20px,3vw,36px);max-width:1280px;width:100%}.page h1{font-size:34px;font-weight:600}.page h2{font-size:20px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;margin:14px 0 20px}.top p{color:var(--mute);margin-top:7px}
+.bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:12px}
+.c{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 15px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px var(--f);text-decoration:none}
+.c svg{width:19px;flex:none}.c:hover{color:var(--ink);border-color:#86868b}.c:disabled{opacity:.45;cursor:not-allowed}.c[aria-pressed=true],.c.hot{background:var(--cy);border-color:var(--cy);color:var(--on)}.c small{font-size:13px!important;color:inherit!important;opacity:.75}
+.c.sans{font:500 15px var(--f);color:var(--ink)}.c.hot.sans{color:var(--on)}.c.ghost{background:none}
+.c[role=switch]::before{content:"";width:34px;height:19px;border-radius:20px;background:radial-gradient(circle at 10px 50%,var(--ink) 6.500px,transparent 7px),#05080c;border:1px solid var(--line)}.c[role=switch][aria-checked=true]::before{background:radial-gradient(circle at 23px 50%,var(--on) 6.500px,transparent 7px),var(--cy)}
+.group{display:inline-flex;border:1px solid var(--line);border-radius:12px;background:#fff;padding:3px;gap:2px}.group .c{border:0;min-height:42px;background:none;border-radius:9px;padding:0 13px}.group .c[aria-pressed=true]{background:var(--cy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14px;color:var(--mute)}.stats span{display:flex;gap:9px;align-items:center}.stats svg{width:19px;flex:none}.stats i{flex:none}.stats b{display:block;font:600 34px/1.1 var(--f);color:var(--ink);margin-top:9px}
+.sum1{font-size:14px;color:var(--mute);margin:4px 0 14px}.sum1 b{color:var(--ink)}
+.find{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:9px;margin:4px 0 22px}
+.sec{font:700 15px var(--f);margin:22px 0 11px}
+.devs{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px}
+.dev{container-type:inline-size;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px;align-content:start}
+.dev.on{border-color:var(--cy);box-shadow:0 0 18px #0071e333}
+.dh{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.dh>:first-child{margin-right:auto}.dh span{white-space:nowrap;flex:none}
+.bdg{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #b8d6f5;background:#edf5fe;color:var(--cy);border-radius:20px;padding:3px 9px;font:700 13px var(--f);white-space:nowrap}.bdg.g{border-color:var(--line);background:none;color:var(--mute)}.bdg.r{border-color:#f6c4c4;background:#fff1f1;color:#c9000f}.bdg.y{border-color:#b5e3c0;background:#eefaf1;color:var(--lime)}.bdg::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.dev>.ph{width:min(172px,86%);margin:4px auto}.dev .as{min-height:3em;display:grid;align-content:center;text-align:center;font-size:14px;line-height:1.5;color:var(--cy);overflow-wrap:anywhere}.dev .go2{min-height:46px;border-color:#b8d6f5;background:#edf5fe;color:var(--cy)}.dev .go2:hover{background:var(--cy);color:var(--on)}
+.inf{display:grid;grid-template-columns:42px 1fr 44px;gap:13px;align-items:center;font-size:14px;line-height:1.55;color:var(--mute)}.inf>span{height:54px;border:1px solid #b8d6f5;border-radius:18px;display:grid;place-items:center;color:var(--cy)}.inf h2{color:var(--ink);overflow-wrap:anywhere}.inf div span{white-space:nowrap}.inf .c{padding:0;border-radius:50%}@container(max-width:235px){.inf{grid-template-columns:1fr 44px;gap:6px}.inf>span{display:none}}
+.ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:14px;color:var(--cy);border-top:1px solid var(--line);padding-top:11px}
+.hid{filter:blur(6px);user-select:none}
+.tbl{width:100%;border:1px solid var(--line);border-radius:14px;background:#fff;overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}.tbl thead th{border:0;color:var(--mute);font-weight:500}.tbl tbody th{font-weight:600}.tbl .m{color:var(--mute)}
+.rows{display:grid;gap:9px}.rw{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left}.rw>div{flex:1 1 170px;line-height:1.45}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px;align-content:start}.panel label,.dev label{display:grid;gap:6px;font-size:15px}.stack2{display:grid;gap:14px}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.live{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:30px;align-items:start}.live>div{position:relative}.live .ph{max-width:300px;margin:auto}.live #dview{border-radius:50px;outline-offset:8px}#dkeys:focus+#dview{outline:3px solid var(--cy)}.app #dkeys{position:absolute;top:120px;left:40px;width:1px;min-height:0;height:1px;padding:0;border:0;opacity:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.grid3 .c{padding:0 4px}
+.app .log{height:auto;max-height:260px;border-color:var(--line)}
+.chat{max-width:860px;display:grid;gap:16px}.thread{border:1px solid var(--line);border-radius:18px;padding:20px;height:min(40vh,390px);overflow:auto;display:flex;flex-direction:column;gap:18px}.thread p{max-width:86%;white-space:pre-line;overflow-wrap:anywhere}.thread .u{align-self:flex-end;background:#1c2535;border-radius:14px;padding:12px 17px}
+.box{border:2px solid var(--line);border-radius:16px;background:#fff;padding:10px 14px 14px}.box:focus-within{border-color:var(--cy)}.dark .box textarea{border:0;background:none;padding:8px 2px;font-size:18px;outline:0;resize:none}.box .bar{margin:0}.dark .box select{width:auto;max-width:100%;border-radius:22px;min-height:44px;font-size:15px;flex:0 1 auto}.box .snd{margin-left:auto;width:48px;padding:0}
+.task{border:1px solid var(--line);border-radius:16px;background:#fff;padding:20px;display:grid;gap:10px}.task.done{border-color:#b5e3c0}.task h2{line-height:1.4;overflow-wrap:anywhere}.task .s{color:var(--lime);font-size:15px}.task.running .s{color:var(--cy)}.task.scheduled .s{color:#f5c563}.task small{display:block}.task ol{margin:0;padding-left:20px;color:var(--ink)}
+.tabu{padding:11px 4px;border-bottom:2px solid var(--ink);font-weight:500;margin-right:auto}
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,300px);gap:16px;overflow-x:auto;padding-bottom:8px}.cols>div{display:grid;gap:12px;align-content:start}.cols h2{font-size:16px;color:var(--mute);display:flex;justify-content:space-between;padding:0 4px}
+.sop{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;text-align:left;width:100%;font-size:15px;color:var(--mute)}.sop:hover{border-color:var(--cy)}.sop b{display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:500;font-size:17px}.sop b svg{flex:none;width:20px;color:var(--mute)}.sop span{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px}
+@media(max-width:900px){.app{grid-template-columns:204px minmax(0,1fr)}.side{padding:18px 9px}.page{padding:20px 16px}.live{grid-template-columns:minmax(0,1fr)}.devs{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}.stats{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
+@media(max-width:600px){.app,.slim{grid-template-columns:58px minmax(0,1fr)!important}.side{padding:12px 6px;z-index:5;width:58px}.app:not(.slim) .side{width:236px;padding:12px 10px;box-shadow:0 0 0 100vw #0005}.page{padding:18px 13px}.page h1{font-size:30px}.find{grid-template-columns:minmax(0,1fr)}.panel,.task,.thread{padding:15px}.thread p{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Apple type and shape */
+body{font-size:17px;line-height:1.47}
+h1,h2,h3,.num{font-weight:600;letter-spacing:-.015em;line-height:1.08}
+h1{font-size:clamp(40px,6.4vw,80px);line-height:1.05}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:21px;line-height:1.19}.lead h3{font-size:32px}.way h3{font-size:24px}
+button,select,input{font-size:17px}
+.btn{border-radius:980px;font-weight:400;font-size:17px}.btn.alt{box-shadow:inset 0 0 0 1px var(--cy);color:var(--link)}.btn.alt:hover{background:var(--cy);color:#fff}
+header{background:#fffffFd9;backdrop-filter:saturate(180%) blur(20px)}header nav{height:56px}.logo{font-size:19px}.logo b{color:inherit}nav a.l{font-size:15px;font-weight:400}nav .btn{font-size:15px}header .btn{background:var(--cy);color:#fff}header .btn:hover{background:#0077ed}
+.hero{background:var(--bg)}.intro{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:18px;margin-bottom:48px}.intro h1{max-width:13ch}.intro p{font-size:21px;line-height:1.38;margin:auto;max-width:34em}.intro>div{max-width:720px}.pick{max-width:520px;margin:26px auto 0}.pick button{font:400 19px var(--f);border-radius:14px}.pick span{font-size:17px}.cta{justify-content:center}
+.dash{background:var(--alt);border:0;border-radius:28px 28px 0 0}.wbar{background:none;color:var(--ink);font-size:17px;font-weight:600;padding:16px 18px 10px 28px;border:0}.gauge{border:0;border-radius:20px;padding:18px}.gauge i{background-color:#e8e8ed}.four .ph.up>div{box-shadow:inset 0 0 0 1.6cqw var(--cy)}
+.lead{background:var(--alt);border:0;border-radius:28px}.auto,.con,.cmp,.faq,.price,footer{border:0}
+.flow label,.flow label:nth-child(2){background:#fff;color:var(--ink);border-radius:24px;font:600 21px var(--f)}.flow label:not(:last-child)::after{border-color:var(--mute)}.flow select{font-size:17px;border-radius:12px}
+.deck{border:0;border-radius:28px}.deck .k{color:var(--ink);font-weight:400;border-radius:980px}.deck .k.go{color:#fff}.ctl select,.ctl input[type=text]{color:var(--ink)}.rack button{background:var(--alt);border-radius:14px}.dot.busy{background:#ff9f0a}
+.cmp td:nth-child(2),.cmp thead th:nth-child(2){background:#fff;color:var(--ink)}.spec dt,summary,.cmp thead th{font-weight:600}
+.tiers .on{font-weight:600}.quote{background:var(--alt);border:0;border-radius:28px}.count button{background:#e8e8ed;color:var(--link)}.seg{border-radius:980px}.seg button{border-radius:980px;font-weight:400}.count .num{font-size:80px}.steps li{border-top-width:1px;border-color:var(--line)}
+.sign{background:var(--alt)}.sign form{border:0;border-radius:28px}.sign h1{font-size:40px}.sign form a{color:var(--link)}
+.app{background:var(--alt)}.page h1{font-size:34px;font-weight:700;letter-spacing:-.01em}.page h2{font-size:20px}.sec{font:600 22px var(--f)}
+.side>a{font-size:17px;color:var(--ink);border-radius:10px}.side>a svg{color:var(--cy)}.side>a[aria-current]{background:#e8e8ed;border-color:transparent}.side .me{background:var(--alt);border:0}
+.c,.c.sans{font:400 15px var(--f);border-radius:980px;color:var(--ink)}.c[aria-pressed=true],.c.hot,.c.hot.sans{color:#fff}.group,.group .c{border-radius:980px}.c.ghost{color:var(--link)}.dark .c.hot:hover,.group .c[aria-pressed=true]:hover,.c[aria-pressed=true]:hover{color:#fff}
+.c[role=switch]::before{width:40px;height:24px;border:0;background:radial-gradient(circle at 12px 50%,#fff 9.500px,transparent 10px),#d1d1d6}.c[role=switch][aria-checked=true]::before{background:radial-gradient(circle at 28px 50%,#fff 9.500px,transparent 10px),#34c759}
+.stats div,.dev,.tbl,.rw,.panel,.task,.sop,.thread{border-color:transparent;background:#fff;border-radius:20px}.dev.on,.sop:hover{border-color:var(--cy)}.dev .c.ghost{background:var(--alt);border-color:transparent}
+.bdg{font:600 13px var(--f);color:var(--link);border-color:transparent}.bdg.g{background:var(--alt)}.bdg.y,.task .s{color:#1f7a35}.task.running .s{color:var(--link)}.task.scheduled .s{color:#a34a00}.dev .as,.ft{color:var(--mute)}.dev .go2{background:var(--cy);border-color:var(--cy);color:#fff;font-weight:500}.dev .go2:hover{background:#0077ed}.inf>span{border:0;background:var(--alt);border-radius:12px;height:46px}
+.thread .u{background:#0071e3;color:#fff;border-radius:20px 20px 5px 20px}.thread .a{background:#e9e9eb;border-radius:20px 20px 20px 5px;padding:12px 17px;align-self:flex-start}.box{border-width:1px;border-radius:22px}.thread{gap:12px}
+.side .logo{min-width:0;flex:1;gap:9px;padding-right:6px}.side .logo small{white-space:normal}.logo span{line-height:1.15}.logo small{display:block;font-size:13px!important;font-weight:400;color:var(--mute)}.intro h1{max-width:none}.swap .sub{font-size:21px;line-height:1.38;margin-top:16px}.swap{padding-top:clamp(20px,3vw,40px)}@media(min-width:821px){.steps.three{grid-template-columns:repeat(3,1fr)}}
+/* clearer buttons: one colour per kind of action */
+:root{--alt:#ececf1;--mute:#56565b;--line:#c9c9cf}
+.btn,.c,.k,.rack button,.pick button,.count button,.seg button,.sop,.side>a{transition:background .15s,border-color .15s,transform .1s}
+.btn:active,.c:active,.deck .k:active,.pick button:active,.count button:active{transform:scale(.97)}
+.btn{background:#1d1d1f;color:#fff;font-weight:600}.btn:hover{background:#3a3a3d}
+.btn.go,header .btn{background:#0066d6;color:#fff}.btn.go:hover,header .btn:hover{background:#004fa8}
+.btn.alt{background:#fff;color:#0058b8;box-shadow:inset 0 0 0 2px #0066d6}.btn.alt:hover{background:#0066d6;color:#fff}
+.pick button{border:2px solid #86868b;font-weight:600}.pick button[aria-pressed=true]{background:#0066d6;border-color:#0066d6}
+.deck .k{background:#1d1d1f;color:#fff;font-weight:600}.deck .k:hover{background:#3a3a3d}.deck .k.go{background:#0066d6}.deck .k.go:hover{background:#004fa8}
+.rack button{background:#fff;border:2px solid #b4b4ba}.rack button:hover{background:#e6f0fd;border-color:#0066d6}.rack button[aria-pressed=true]{background:#0066d6;border-color:#0066d6}
+.count button{background:#1d1d1f;color:#fff}.count button:hover{background:#3a3a3d}
+.seg{background:#d8d8de}.seg button{font-weight:600}.seg [aria-pressed=true]{background:#0066d6}
+.lead,.quote,.dash{background:var(--alt)}
+.ctl select,.ctl input[type=text],.flow select,.dark input:not([type=checkbox]),.dark select,.dark textarea{border:1.500px solid #86868b}.dark .box textarea{border:0}.box{border:2px solid #86868b}
+.c,.c.sans,.dev .c.ghost{font-weight:600;background:#fff;border:2px solid #86868b;color:#1d1d1f}.c:hover,.dev .c.ghost:hover{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.c.ghost,.dev .c.ghost{color:#0058b8;border-color:#0066d6;background:#e6f0fd}.c.ghost:hover,.dev .c.ghost:hover{background:#0066d6;border-color:#0066d6;color:#fff}
+.c[aria-pressed=true],.c.hot,.c.hot.sans{background:#0066d6;border-color:#0066d6;color:#fff}.c[aria-pressed=true]:hover,.c.hot:hover{background:#004fa8;border-color:#004fa8}
+.group{border:2px solid #86868b}.group .c{border:0;background:none}.group .c:hover{background:#e6f0fd;color:#1d1d1f}.group .c[aria-pressed=true],.group .c[aria-pressed=true]:hover{background:#0066d6;color:#fff}
+.dev .go2{background:#1e7a34;border-color:#1e7a34;color:#fff;font-weight:600;font-size:17px}.dev .go2:hover{background:#145c25;border-color:#145c25;color:#fff}
+.c.bad,.c.sans.bad,.side .me .c{color:#b3000c;border-color:#d70015;background:#fff}.c.bad:hover,.c.sans.bad:hover,.side .me .c:hover{background:#c90013;border-color:#c90013;color:#fff}
+.c[role=switch]::before{background:radial-gradient(circle at 12px 50%,#fff 9.500px,transparent 10px),#76767c}.c[role=switch][aria-checked=true]::before{background:radial-gradient(circle at 28px 50%,#fff 9.500px,transparent 10px),#1e9e45}
+.side{border-right-color:#b4b4ba}.side>a:hover{background:#e6f0fd}.side>a[aria-current]{background:#0066d6;color:#fff}.side>a[aria-current] svg{color:#fff}#fold{border:2px solid #86868b;color:#1d1d1f;background:#fff}
+.dev,.stats div,.tbl,.rw,.panel,.task,.sop,.thread{border:1px solid #c9c9cf}.dev.on{border:2px solid #0066d6}.sop:hover{border-color:#0066d6}
+.bdg{background:#dcebfd;color:#004a9c}.bdg.g{background:#e4e4e9;color:#3a3a3d}.bdg.y{background:#d8f3df;color:#14592a}.bdg.r{background:#ffe0e0;color:#a3000b}
+/* black dashboard, white website */
+.app{--bg:#000;--alt:#000;--panel:#1c1c1e;--line:#3a3a3c;--ink:#f5f5f7;--mute:#a9a9af;--cy:#0a84ff;--link:#6cb4ff;--lime:#32d74b;color:var(--ink);background:#000;color-scheme:dark}
+body:has(#vapp:not([hidden])){background:#000}
+.app .side{background:#111113;border-right-color:#2c2c2e}.app .side .me{background:#1c1c1e}.app .logo path{fill:#fff}
+.app .side>a:hover{background:#2c2c2e}.app .side>a[aria-current]{background:#0a6cdb;color:#fff}.app .side>a svg{color:#6cb4ff}.app .side>a[aria-current] svg{color:#fff}
+.app #fold{background:#1c1c1e;border-color:#7c7c82;color:#fff}
+.app .dev,.app .stats div,.app .tbl,.app .rw,.app .panel,.app .task,.app .sop,.app .thread,.app .box{background:#1c1c1e;border-color:#3a3a3c}.app .box{border-color:#7c7c82}.app .box:focus-within{border-color:#0a84ff}
+.app .dev.on,.app .sop:hover{border-color:#0a84ff}.app .dev.on{box-shadow:0 0 22px #0a84ff55}
+.app input:not([type=checkbox]),.app select,.app textarea{background:#1c1c1e;color:#f5f5f7;border-color:#7c7c82;color-scheme:dark}.app .panel input:not([type=checkbox]),.app .panel select,.app .panel textarea,.app .dev textarea,.app .dev input{background:#000}.app .box textarea{background:none}.app .box select{background:#2c2c2e}.app ::placeholder{color:#a9a9af}
+.app .c,.app .c.sans{background:#2c2c2e;border-color:#7c7c82;color:#fff}.app .c:hover{background:#f5f5f7;border-color:#f5f5f7;color:#000}
+.app .c.ghost,.app .dev .c.ghost{background:#0b2747;border-color:#3d9bff;color:#8cc6ff}.app .c.ghost:hover,.app .dev .c.ghost:hover{background:#0a6cdb;border-color:#0a6cdb;color:#fff}
+.app .c[aria-pressed=true],.app .c.hot,.app .c.hot.sans{background:#0a6cdb;border-color:#0a6cdb;color:#fff}.app .c[aria-pressed=true]:hover,.app .c.hot:hover{background:#0857b3;border-color:#0857b3;color:#fff}
+.app .group{background:#1c1c1e;border-color:#7c7c82}.app .group .c{background:none}.app .group .c:hover{background:#3a3a3c;color:#fff}.app .group .c[aria-pressed=true]{background:#0a6cdb}
+.app .c.bad,.app .c.sans.bad,.app .side .me .c{background:#3a1012;border-color:#ff5a52;color:#ff9a94}.app .c.bad:hover,.app .c.sans.bad:hover,.app .side .me .c:hover{background:#c90013;border-color:#c90013;color:#fff}
+.app .dev .go2{background:#1f8238;border-color:#1f8238;color:#fff}.app .dev .go2:hover{background:#176a2c;border-color:#176a2c}
+.app .bdg{background:#0b2747;color:#8cc6ff}.app .bdg.g{background:#3a3a3c;color:#e3e3e8}.app .bdg.y{background:#12381c;color:#6fe08a}.app .bdg.r{background:#3f1214;color:#ff9a94}
+.app .inf>span{background:#2c2c2e;color:#6cb4ff}.app .task .s{color:#6fe08a}.app .task.running .s{color:#8cc6ff}.app .task.scheduled .s{color:#ffb84d}.app .task.done{border-color:#2f6b3f}
+.app .thread .a{background:#2c2c2e}.app .thread .u{background:#0a6cdb}.app .side .me i{background:#0a6cdb}.app .tbl thead th{color:var(--mute)}
+.dark .scr small{font-size:4.1cqw;color:#8a8a8e}.dark .call small{font-size:5cqw;color:#d5dae0}.dark .wx small{color:#fff}.dark .wk small{font-size:3.3cqw}.dark .hr small{font-size:3.5cqw}
+.app .scr{color-scheme:light}
+</style></head><body>
+<div id="site"><header><nav aria-label="Main">
+<a class="logo" href="#top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v20H0z" fill="#1d1d1f"/></svg><span>Pilot OS<small>Rent a phone online</small></span></a>
+<a class="l" href="#uses">Uses</a><a class="l" href="#automations">Automations</a><a class="l" href="#console">Console</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">Questions</a>
+<a class="l in" href="#sign-in">Sign in</a><a class="btn" href="#pricing">Rent<span class="lg">&nbsp;an iPhone</span></a></nav></header>
+<main id="top">
+<section class="band hero">
+<div class="intro"><h1>Rent a phone online</h1>
+<div><p>Pilot OS rents real iPhones by the month. Each one has its own US number, and you use it from any browser. Rent one, or enough for the whole team.</p>
+<div class="pick" id="pick" role="group" aria-label="How many iPhones?"><span>How many iPhones?</span><button data-n="1">1</button><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button><button data-n="50">50</button></div><div class="cta"><a class="btn go" id="hgo" href="#pricing"></a><a class="btn alt" href="#console">See how it works</a></div></div></div>
+<div class="dash"><div class="wbar mono"><span id="wsay" role="status"></span><button class="btn" id="start" aria-pressed="true">Turn off</button></div>
+<div class="cluster"><div class="four" id="four"></div><div class="gauges"><div class="gauge mono" id="g1"></div><div class="gauge mono" id="g2"></div></div></div></div>
+</section>
+
+<section class="band" id="uses"><h2>Use your rental for anything an iPhone does</h2>
+<div class="duo"><div class="lead"><h3>Power dialing</h3><p>Load a list and press start. When a call ends, the next one dials. Notes and outcomes stay with each contact.</p><a class="btn" style="align-self:start" href="#console" data-try="Dialer">Try the dialer</a>
+<ul class="queue" id="queue" aria-label="Sample call list"></ul></div>
+<div><div class="way"><h3>Business phone</h3><p>A US number for the company, separate from anyone's personal phone. Hand it to a teammate when shifts change.</p><a class="btn alt" href="#console" data-try="home">Open a phone</a></div>
+<div class="way"><h3>Texting</h3><p>Reply from your keyboard, save the answers you use most, and keep every conversation on one number.</p><a class="btn alt" href="#console" data-try="Messages">Try texting</a></div>
+<div class="way"><h3>Email</h3><p>Use your work inbox on the same phone, and send the follow-up as soon as the call ends.</p><a class="btn alt" href="#console" data-try="Mail">Try email</a></div>
+<div class="way"><h3>Any other iPhone app</h3><p>Calendars, your CRM, app testing, demos. If it's on the App Store, you can install it.</p><a class="btn alt" href="#console" data-try="home">See apps</a></div></div></div></section>
+
+<section class="band swap" id="replacement"><h2>Cracked your iPhone? Use a rental from your computer.</h2><p class="sub">Move your eSIM to a rented iPhone and keep calling and texting from your own number while yours is being fixed.</p>
+<ol class="steps three"><li><h3>Rent a replacement</h3><p>It's a real iPhone you open in your browser, so there is nothing to wait for in the mail.</p></li><li><h3>Move your eSIM</h3><p>Ask your carrier to move your line, or transfer it from your old phone if the screen still works.</p></li><li><h3>Move it back</h3><p>When your phone is fixed, transfer the eSIM back. We erase the rental.</p></li></ol>
+<p class="note">Your carrier has to support the move, and some take longer than others. Your old phone loses service while the eSIM is on the rental.</p></section>
+
+<section class="band auto" id="automations"><h2>Connect your own AI to your rental</h2><p>Start from one of our automations or connect your own tool. Anything that can call an API, send a webhook or use MCP can plug in.</p>
+<div class="flow"><label>When this happens<select id="fwhen"></select></label><label>This tool decides<select id="fai"></select></label><label>The iPhone does this<select id="fdo"></select></label></div>
+<div class="runbar"><p id="fsay"></p><button class="btn go" id="frun">Run it on a phone</button></div></section>
+
+<section class="band con" id="console"><div class="head"><h2>Try a rented iPhone</h2><p>Calls, texts, email and automations share one console. Pick a phone, tap its screen, type to it, or hand it an automation.</p></div>
+<div class="deck"><div><h3 id="rackh"></h3><div class="rack" id="rack"></div></div>
+<div class="view"><div id="view"></div><div class="keys"><button class="k" id="bhome">Home</button><button class="k" id="block">Lock</button></div></div>
+<div class="ctl"><h3 id="cname" style="margin:0"></h3>
+<label>Assigned to<select id="who"></select></label>
+<label>Type on this phone<span class="pair"><input type="text" id="txt" maxlength="80" placeholder="Write a message" autocomplete="off"><button class="k" id="send">Type</button></span></label>
+<label>Automation<select id="job"></select></label>
+<label class="chk"><input type="checkbox" id="all">Run on every ready phone</label>
+<button class="k go" id="run">Run automation</button>
+<ul class="log" id="log" aria-label="Activity" aria-live="polite"></ul></div></div>
+<p class="note">Demo with sample phones and people. Nothing here calls, texts, emails or connects to an AI tool.</p></section>
+
+<section class="band spec" id="included"><div><h2>What comes with every rental</h2><p style="margin-top:18px">We keep the phones charged, connected and repaired. You just use them.</p></div>
+<dl><div><dt>A physical iPhone</dt><dd>Real hardware with the real App Store. It stays yours for the whole rental and is wiped before anyone else uses it.</dd></div>
+<div><dt>Its own US line</dt><dd>A carrier number and mobile data on every phone. The number stays the same until you cancel.</dd></div>
+<div><dt>Live control</dt><dd>See the screen as it happens. Tap, swipe and type with your own mouse and keyboard.</dd></div>
+<div><dt>Automations and API</dt><dd>Run a saved automation on one phone or all of them, or start it from your own code or AI tool.</dd></div>
+<div><dt>Team seats</dt><dd>Assign phones by person, see who is on what, and take a phone back when someone leaves.</dd></div></dl></section>
+
+<section class="band cmp"><h2>Some things only happen on a real iPhone</h2>
+<table><thead><tr><th scope="col"><span style="position:absolute;clip-path:inset(50%)">Capability</span></th><th scope="col">Pilot OS</th><th scope="col">iOS Simulator</th></tr></thead><tbody>
+<tr><th scope="row">Install from the App Store</th><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Phone number and texts</th><td>Yes</td><td>No</td></tr>
+<tr><th scope="row">Mobile data</th><td>Yes</td><td>Uses your Mac's network</td></tr>
+<tr><th scope="row">Speed and heat</th><td>What customers feel</td><td>Runs at your Mac's speed</td></tr>
+<tr><th scope="row">Needs a Mac on your desk</th><td>No, any browser</td><td>Yes</td></tr></tbody></table></section>
+
+<section class="band price" id="pricing"><div class="pr"><div><h2>Rent more, pay less for each</h2><p>Line, data and live control are in the price. Pay monthly and stop when you like, or pay yearly and save 20%.</p><div class="tiers" id="tiers"></div></div>
+<div class="quote"><div class="seg"><button id="mo" aria-pressed="true">Monthly</button><button id="yr" aria-pressed="false">Yearly, save 20%</button></div>
+<div class="count"><button id="less" aria-label="One phone fewer">−</button><div><div class="num" id="n">5</div><small id="nl"></small></div><button id="more" aria-label="One phone more">+</button></div>
+<input type="range" id="range" min="1" max="100" value="5" aria-label="Number of phones">
+<div id="sums"></div><button class="btn go" id="order"></button><p class="msg" id="msg" role="status">Prices are placeholders until launch.</p></div></div></section>
+
+<section class="band"><h2>How renting works</h2><ol class="steps"><li><h3>Choose your iPhones</h3><p>Start with one phone. Add more from the console at any time.</p></li><li><h3>Tell us your use</h3><p>A person reads every application before a phone is switched on.</p></li><li><h3>We set them up</h3><p>Your phones get their lines, get charged and join your account.</p></li><li><h3>Start using them</h3><p>Open your iPhones in a browser and go.</p></li></ol></section>
+
+<section class="band faq" id="faq"><h2>Questions about renting a phone online</h2><div>
+<details open><summary>How do I rent a phone online?</summary><p>Choose how many iPhones you want and tell us what you need them for. We set them up, then you sign in and use them from your browser.</p></details>
+<details><summary>What do people rent these for?</summary><p>Sales calls, customer texts, email follow-up and a shared company number. Teams also use them to test apps, record demos and give remote staff a US work phone.</p></details>
+<details><summary>Who can I call and text?</summary><p>People who agreed to hear from you, or whom you may legally contact. You're responsible for consent, do-not-call lists, calling hours and opt-outs. US rules are stricter for automated calls and texts and for AI voices.</p></details>
+<details><summary>Which AI tools can I connect?</summary><p>Any tool that can call an API, send a webhook or use MCP. The names in the automation builder are examples, not partnerships.</p></details>
+<details><summary>What is not allowed?</summary><p>Fake accounts, fake reviews or engagement, bulk unsolicited messages, and getting around another service's limits or bans. Accounts that do this are closed.</p></details>
+<details><summary>Do I sign in with my own Apple Account?</summary><p>Yes, use one that you or your company owns. Sign out before you return the phone. It is erased either way.</p></details>
+<details><summary>Can I use my own number on a rental?</summary><p>Yes, if your carrier can move your eSIM to another iPhone. Your line then works on the rental until you move it back. Otherwise, use the US number that comes with the phone.</p></details>
+<details><summary>Can I use Face ID or the camera?</summary><p>The phone sits in a rack, so there is no face in front of it. Use the passcode instead. The camera works, but it sees the rack.</p></details>
+<details><summary>Can my whole team share one phone?</summary><p>Yes, one driver at a time. Others can watch while someone else has control.</p></details>
+</div></section></main>
+<footer class="band"><div class="foot"><h2>Rent a phone online with Pilot OS</h2><a class="btn go" href="#pricing">See rental prices</a></div>
+<p>Pilot OS is independent and is not affiliated with or endorsed by Apple. iPhone, App Store and Face ID are trademarks of Apple Inc. Other product names belong to their owners. This is a pre-launch site: service details and prices may change.</p></footer></div>
+<section class="sign dark" id="vsign" hidden><a class="logo" style="margin:0" href="#top"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v20H0z" fill="#1d1d1f"/></svg><span>Pilot OS<small>Rent a phone online</small></span></a>
+<form id="sform" autocomplete="off"><h1>Welcome back</h1><p>Sign in to use the phones you rent online.</p>
+<label>Email<input type="text" id="semail" placeholder="you@company.com" autocomplete="off"></label>
+<label>Password<input type="password" id="spw" placeholder="Leave blank in this preview" autocomplete="off"></label>
+<button class="btn go">Sign in</button><small>Design preview: just press Sign in. Don't enter a real password.</small>
+<p>No iPhone yet? <a href="#pricing">Rent one</a></p></form></section>
+<section class="app dark" id="vapp" hidden><nav class="side" id="side" aria-label="Dashboard"></nav><div class="page" id="page"></div></section>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const now=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});
+const jobs={
+ 'Call through the list':['Open the call list','Dial the next contact','Log the outcome','Move to the next'],
+ 'Text back missed calls':['Find missed calls','Write a reply','Send the text','Flag for a person'],
+ 'Send follow-up emails':['Read the call notes','Draft the email','Send it','Add a reminder'],
+ 'Install the new test build':['Open TestFlight','Find the new build','Install it','Launch once']};
+const leads=[['Dana Ortiz','Ortiz Roofing','(555) 010-0142'],['Lee Park','Park Dental','(555) 010-0178'],['Sam Reed','Reed Motors','(555) 010-0115'],['Ana Cole','Cole Interiors','(555) 010-0163']];
+const W={'A call is missed':'Read the missed call','A text comes in':'Read the new text','An email arrives':'Read the new email','A call ends':'Read the call notes','A new lead is added':'Read the new lead'},
+ A=['Claude','ChatGPT','Gemini','Zapier','Make','n8n','My own tool'],
+ D={'Text a reply':'Send the text','Dial the contact':'Dial the contact','Send an email':'Send the email','Book a time':'Add it to the calendar','Alert my team':'Alert the team'};
+const tile=(a,b,p)=>`<svg viewBox="0 0 50 50" style="background:linear-gradient(${a},${b})">${p}</svg>`;
+const apps=[['Calendar','Calendar',tile('#fff','#eceff2','<path d="M0 0h50v14H0z" fill="#ef4a3f"/><text x="25" y="40" text-anchor="middle" font-family="-apple-system,Helvetica,sans-serif" font-size="25" fill="#15181c">'+new Date().getDate()+'</text>')],
+ ['Photos','Photos',tile('#fff','#e6ebf0','<circle cx="35" cy="16" r="5" fill="#ffb52e"/><path d="M5 40 19 20l10 13 6-7 10 14z" fill="#2f86e0"/>')],
+ ['Contacts','Contacts',tile('#c3cad2','#8b95a1','<circle cx="25" cy="19" r="8" fill="#fff"/><path d="M10 43c1-20 29-20 30 0z" fill="#fff"/>')],
+ ['Notes','Notes',tile('#fff','#f1f1ec','<path d="M0 0h50v13H0z" fill="#ffcc3d"/><path d="M9 23h32M9 31h32M9 39h20" stroke="#a7adb4" stroke-width="2.500"/>')],
+ ['Clock','Clock',tile('#1c1c1e','#000','<circle cx="25" cy="25" r="18" fill="#fff"/><path d="M25 13v12l8 5" fill="none" stroke="#000" stroke-width="2.500" stroke-linecap="round"/><path d="M25 29V11" stroke="#ff9500" stroke-width="1.200"/>')],
+ ['Weather','Weather',tile('#2a7fe0','#7cc0f7','<circle cx="19" cy="20" r="8" fill="#ffd60a"/><path d="M16 37a7 7 0 1 1 3-13 9 9 0 0 1 17 3 5 5 0 0 1 0 10z" fill="#fff"/>')],
+ ['Camera','Camera',tile('#e6e6ea','#c4c4ca','<path d="M10 17h7l3-4h10l3 4h7v20H10z" fill="#2c2c2e"/><circle cx="25" cy="26" r="7" fill="none" stroke="#e6e6ea" stroke-width="2.500"/>')],
+ ['Settings','Settings',tile('#b4b4ba','#7d7d83','<circle cx="25" cy="25" r="13" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="5 3.170"/><circle cx="25" cy="25" r="11" fill="none" stroke="#fff" stroke-width="3"/><circle cx="25" cy="25" r="4" fill="#fff"/>')],
+ ['Dialer','Phone',tile('#69e07a','#1fb141','<path d="M17 11l6 9-4 4c2 4 4 6 8 8l4-4 9 6c0 5-4 7-8 6C20 37 14 31 10 20c-1-4 2-8 7-9z" fill="#fff"/>')],
+ ['Messages','Messages',tile('#6be27c','#1db440','<path d="M25 11c21 0 21 25 0 25-2 0-4 0-6-1l-8 4 2-7C4 25 9 11 25 11z" fill="#fff"/>')],
+ ['Mail','Mail',tile('#4fb3ff','#1665e6','<rect x="9" y="14" width="32" height="22" rx="3" fill="#fff"/><path d="m10 16 15 12 15-12" fill="none" stroke="#2a7df0" stroke-width="2.500"/>')],
+ ['Jobs','Tasks',tile('#ffb340','#ff9500','<path d="m13 26 8 8 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')]];
+const pic=(a,b,c,d)=>`<svg viewBox="0 0 50 50"><path d="M0 0h50v50H0z" fill="${a}"/><circle cx="${d}" cy="14" r="5" fill="#fff" opacity=".85"/><path d="M0 34 15 19l12 13 8-7 15 14v11H0z" fill="${b}"/><path d="M0 42c15-8 30 4 50-4v12H0z" fill="${c}"/></svg>`;
+const pics=[['#9fd3f2','#5b8fae','#2f5a45',36],['#ffc58f','#c9705a','#5c2f45',14],['#cfe8ee','#6f99a8','#324f5b',30],['#30406e','#1d2850','#0e1530',38],['#ffe0ad','#e0a95c','#7c6a3a',22],['#b9e3c6','#5fa679','#2c6144',40]];
+const G={ph:'M4 3l4-1 2 5-2.500 2c1 3 3 5 6 6l2-2.500 5 2-1 4C11 20 3 12 4 3z',cl:'M12 3a9 9 0 1 0 .01 0zm-.8 4h1.600v4.700l3.400 2-.8 1.400-4.200-2.500z',pe:'M12 4a4 4 0 1 0 .01 0zM4 20c0-9 16-9 16 0z',st:'m12 3 2.800 5.800 6.200.8-4.600 4.400 1.200 6.300L12 17.200l-5.600 3.100L7.600 14 3 9.600l6.200-.8z',gr:'M4 4h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 10h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4zM4 16h4v4H4zm6 0h4v4h-4zm6 0h4v4h-4z',vm:'M6.500 8a4 4 0 1 0 3.500 6h4a4 4 0 1 0 3.500-6zm0 2.300a1.700 1.700 0 1 1-.01 0zm11 0a1.700 1.700 0 1 1-.01 0z',mu:'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.500 11a6.500 6.500 0 0 0 5.500 6.400V21h2v-3.600a6.500 6.500 0 0 0 5.500-6.400h-2a4.500 4.500 0 0 1-9 0z',sp:'M3 9v6h4l5 4V5L7 9zm12-1v8c3-1 3-7 0-8zm0-4v2c6 2 6 10 0 12v2c9-2 9-14 0-16z',ad:'M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z',vi:'M3 7h12v10H3zm13 4 5-3v8l-5-3z',se:'M10 3a7 7 0 1 0 4.300 12.500l5.100 5 1.400-1.400-5-5.100A7 7 0 0 0 10 3zm0 2a5 5 0 1 1-.01 0z',wf:'M12 20l3-4a5 5 0 0 0-6 0zM2 9l2 2.500a13 13 0 0 1 16 0L22 9A16 16 0 0 0 2 9zm3.500 4 2 2.500a7.500 7.500 0 0 1 9 0l2-2.500a11 11 0 0 0-13 0z',ba:'M3 8h16v8H3zm17 3h2v2h-2z',lo:'M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10zm2 0h6V8a3 3 0 0 0-6 0z',fl:'M8 3h8v3l-2 4v11h-4V10L8 6z',ca:'M4 7h4l1.500-2h5L16 7h4v12H4zm8 2.500a3.500 3.500 0 1 0 .01 0z'},
+ g=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${G[k]}"/></svg>`,ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2),
+ back=t=>`<button class="bk" data-app="home" aria-label="Back to Home Screen"><svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.500 1.500 1.500 9l7 7.500"/></svg>${t}</button>`,
+ find=`<div class="sf">${g('se')}Search</div>`,li=(a,b,c='',x='')=>`<div class="li">${x}<span><strong>${a}</strong>${b?`<small>${b}</small>`:''}</span>${c?`<small>${c}</small>`:''}</div>`,
+ dt=o=>new Date().toLocaleDateString('en-US',o);
+function screen(p){
+ const sb='<svg class="sb" viewBox="0 0 57 17" fill="currentColor" aria-hidden="true"><path d="M0 11h3v5H0zM5 8h3v8H5zM10 5h3v11h-3zM15 2h3v14h-3z"/><path d="M22 7c4-4 10-4 14 0M24.500 10.500c2.500-2.500 6.500-2.500 9 0" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="29" cy="14.500" r="1.800"/><rect x="40.700" y="3.700" width="13" height="10.600" rx="3" fill="none" stroke="currentColor" stroke-width="1.400"/><rect x="42.700" y="5.700" width="8" height="6.600" rx="1.500"/><path d="M55.300 7v4" stroke="currentColor" stroke-width="1.600"/></svg>',t='<span class="t">9:41</span>'+sb,icon=a=>`<button data-app="${a[0]}" aria-label="${a[1]}">${a[2]}${a[1]}</button>`,job=()=>back('Lists')+'<b class="h">'+esc(p.job||'No automation yet')+'</b><div class="box2">'+(p.job?jobs[p.job]:['Pick an automation','Press run']).map((s,i)=>`<div class="li ${p.job&&i<p.step?'ok':p.job&&i===p.step?'now':''}"><i class="ck">${p.job&&i<p.step?'✓':''}</i><span>${esc(s)}</span></div>`).join('')+'</div>';
+ const L=leads[(p.lead||0)%4],N=leads[((p.lead||0)+1)%4];
+ const wk=()=>{const d=new Date(),s=new Date(d);s.setDate(d.getDate()-d.getDay());return[...'SMTWTFS'].map(x=>`<small>${x}</small>`).join('')+[0,1,2,3,4,5,6].map(i=>{const e=new Date(s);e.setDate(s.getDate()+i);return`<b class="${i===d.getDay()?'on':''}">${e.getDate()}</b>`}).join('')};
+ const o={off:['off',''],Lock:['lock',sb+`${dt({weekday:'long',month:'long',day:'numeric'})}<strong>9:41</strong><div class="lk"><i>${g('fl')}</i>Tap to open<i>${g('ca')}</i></div>`],
+ home:['home',t+`<div class="wg"><div class="w1"><b>${dt({weekday:'long'}).toUpperCase()}</b><strong>${new Date().getDate()}</strong><em>Call Dana Ortiz<br>10:00 AM</em></div><div class="w2">Austin<strong>64°</strong>Sunny<br>H:71° L:52°</div></div><div class="apps">${apps.slice(0,8).map(icon).join('')}</div><div class="srch">Search</div><div class="apps dock">${apps.slice(8).map(icon).join('')}</div>`],
+ Contacts:['',t+back('Lists')+'<b class="h">Contacts</b>'+find+[...leads].sort((a,b)=>a[0]<b[0]?-1:1).map(l=>li(l[0],l[1],'',`<i class="av" style="font-style:normal">${ini(l[0])}</i>`)).join('')],
+ Calendar:['',t+back(dt({month:'long'})).replace('"bk"','"bk" style="--b:#e0261b"')+`<div class="wk">${wk()}</div><div class="mid" style="border-top:.3cqw solid #c6c6c8;padding-top:2cqw;margin-bottom:5cqw;font-weight:600">${dt({weekday:'long',month:'short',day:'numeric'})}</div>`+[['9 AM'],['10 AM','Call Dana Ortiz'],['11 AM'],['Noon'],['1 PM'],['2 PM','Quote for Reed Motors','g'],['3 PM']].map(h=>`<div class="hr"><small>${h[0]}</small><div class="${h[1]?'ev '+(h[2]||''):''}">${h[1]||''}</div></div>`).join('')],
+ Clock:['dk',t+back('Edit')+'<b class="h">World Clock</b>'+[['Austin','Today, +0HRS','9:41'],['New York','Today, +1HR','10:41'],['Los Angeles','Today, -2HRS','7:41'],['London','Today, +6HRS','15:41']].map(c=>`<div class="li"><span><small>${c[1]}</small>${c[0]}</span><strong>${c[2]}</strong></div>`).join('')],
+ Weather:['wx',t+back('Home')+'<div class="mid">Austin<strong>64°</strong><small>Sunny, H:71° L:52°</small></div><div class="box2">'+[['Today','52° to 71°'],['Tomorrow','49° to 68°'],['Friday','51° to 66°'],['Saturday','47° to 63°'],['Sunday','50° to 69°']].map(d=>li(d[0],'',d[1])).join('')+'</div>'],
+ Camera:['dk',t+back('Home')+'<div class="vf"></div><div class="mid" style="color:#ffd60a;font-size:4.2cqw">PHOTO</div><div class="sh2"></div>'],
+ Settings:['gr',t+back('Home')+'<b class="h">Settings</b><div class="box2">'+li(esc(p.name||'Pilot iPhone'),esc(p.model||'iPhone'),'','<i class="av" style="font-style:normal">P</i>')+'</div><div class="box2">'+[['Wi-Fi','Pilot OS','wf','#007aff'],['Cellular','5G','ph','#34c759'],['Battery','100%','ba','#34c759'],['Privacy','','lo','#007aff'],['Camera','','ca','#8e8e93']].map(x=>li(`<span style="font-weight:400">${x[0]}</span>`,'',x[1],`<i class="sic" style="background:${x[3]};color:#fff">${g(x[2])}</i>`)).join('')+'</div>'],
+ Messages:['',t+`<div class="mh">${back('')}<i class="av" style="font-style:normal">${ini(L[0])}</i><small style="color:#000">${L[0]}</small></div><div class="mid"><small>Today 9:38 AM</small></div><div class="bub">Hi, is this still the best number for you?</div>`+(p.msgs||[]).slice(-4).map(m=>`<div class="bub me">${esc(m)}</div>`).join('')+(p.msgs&&p.msgs.length?'<small style="align-self:flex-end;margin-top:-1cqw">Delivered</small>':'')+`<div class="cmp2"><i>+</i><span class="${p.draft?'dr':''}">${p.draft?esc(p.draft)+'|':'iMessage'}</span></div>`],
+ Jobs:['gr',t+job()],Dialer:p.call?['call',t+`<small>calling mobile...</small><strong>${L[0]}</strong><small>${L[1]}, ${L[2]}</small><div class="pad">${[['sp','Speaker'],['vi','Video'],['mu','Mute'],['ad','Add'],['pe','Contacts'],['gr','Keypad']].map(x=>`<div><i>${g(x[0])}</i>${x[1]}</div>`).join('')}</div><button class="nx" data-act="next">End, dial next</button><button class="end" data-act="end" aria-label="End call">${g('ph')}</button>`]
+  :['',t+back('Home')+`<b class="h">Recents</b>${leads.map((l,i)=>li(l[0],l[1],i<(p.lead||0)?'Called':i===(p.lead||0)%4?'Next':'',`<i class="av" style="font-style:normal">${ini(l[0])}</i>`)).join('')}<button class="cta2 gn" data-act="call">Start dialing</button><div class="mid" style="margin-top:2.4cqw"><small>${p.lead||0} called today</small></div><div class="tb">${[['st','Favorites'],['cl','Recents'],['pe','Contacts'],['gr','Keypad'],['vm','Voicemail']].map((x,i)=>`<span class="${i===1?'on':''}">${g(x[0])}${x[1]}</span>`).join('')}</div>`],
+ Mail:['',t+back('Mailboxes')+`<b class="h">Inbox</b>${find}`+(p.sent?li('Follow-up sent','To Dana Ortiz','Now'):'')+[['Dana Ortiz','Can you send the quote?','9:32'],['Lee Park','Tuesday works','9:05'],['Sam Reed','Thanks for the call','8:47']].map((m,i)=>li(m[0],m[1],m[2],`<i style="width:2.6cqw;height:2.6cqw;border-radius:50%;background:${i<2?'#007aff':'none'}"></i>`)).join('')+(p.sent?'':'<button class="cta2" data-act="mail">Send follow-up</button>')],
+ Photos:['',t+back('Albums')+`<b class="h">Library</b><div class="pg">${[0,1,2,3,4,5,2,0,4,1,5,3,4,2,1].map(i=>pic(...pics[i])).join('')}</div>`],
+ Notes:['gr',t+back('Folders').replace('"bk"','"bk" style="--b:#a86400"')+`<b class="h">Notes</b>${find}<div class="box2">`+(p.msgs&&p.msgs.length?p.msgs.slice(-6).map(m=>li(esc(m),'Today')).join(''):li('Test plan','9:12  Sign in, search, checkout')+li('Call notes','Yesterday  Dana wants a quote'))+'</div>']}[p.scr];
+ return `<div><div class="scr ${o[0]}">${o[1]}</div></div>`}
+/* hero console: the outline steps through the four iPhones */
+const order=[0,1,2,3],heroScr=[{scr:'Dialer',call:1,lead:2},{scr:'Messages',msgs:['It is. Want me to call at 2?']},{scr:'Mail'},{scr:'Jobs',job:'Text back missed calls',step:2}];
+let beat=0,on=true;
+const gauge=(v,big,lab)=>`${lab}<b>${big}</b><i style="--v:${v*100}%"></i>`;
+function hero(){$('four').innerHTML=heroScr.map(p=>`<div class="ph" inert>${screen(on?p:{scr:'off'})}</div>`).join('');
+ $('g1').innerHTML=on?gauge(.62,'62%','Load'):gauge(0,'0%','Load');
+ $('g2').innerHTML=on?gauge(1,'4 of 4','Online'):gauge(0,'0 of 4','Online');$('wsay').textContent=on?'4 iPhones connected':'iPhones are off';
+ $('start').textContent=on?'Turn off':'Turn on';$('start').setAttribute('aria-pressed',on);lift()}
+function lift(){[...$('four').children].forEach((e,i)=>e.classList.toggle('up',on&&i===order[beat%4]))}
+$('start').onclick=()=>{on=!on;hero()};
+hero();if(!still)setInterval(()=>{if(on&&!document.hidden){beat++;lift()}},1100);
+/* console */
+let S={team:[{n:'Alex',r:'Owner',e:'alex@example.com'},{n:'Maya',r:'Employee',e:'maya@example.com'},{n:'Andre',r:'Employee',e:'andre@example.com'},{n:'Priya',r:'Employee',e:'priya@example.com'}],
+ sops:[{t:'New customer call',b:'Open the call list\nIntroduce yourself\nAsk what they need\nLog the outcome',d:'Sales',l:'Calls',u:'2026-12-18'},{t:'Quote follow-up',b:'Find open quotes\nSend the follow-up\nSet a reminder',d:'Sales',l:'Email',u:'2026-12-21'},{t:'End of day check',b:'Answer every text\nClear the inbox\nLock the phone',d:'Support',l:'Texts',u:'2026-12-22'}],
+ deps:['Sales','Support'],labs:['Calls','Texts','Email'],sop:-1,sq:'',slf:'All labels',sdf:'',sview:'Board',co:'Acme',pan:'',tp:1,q:'',st:'All status',flt:'All',mac:0,view:'grid',hm:false,hn:false,ren:-1,note:-1,
+ cmsg:'',cph:0,crt:'Run once',chat:[['u','Can you text back everyone who called while I was out?'],['a','Pilot 04 will do this now:\n1. Find missed calls\n2. Write a reply\n3. Send the text\n4. Flag for a person']],tasks:[{t:'Pilot 04: Text back missed calls',ph:'Pilot 04',steps:['Find missed calls','Write a reply','Send the text','Flag for a person'],when:'Run once',st:'done'}],
+ slim:innerWidth<=600,open:-1,jobs:{},sel:1,n:5,yr:false,log:[['09:38','Maya took Pilot 02'],['09:31','Pilot 06 went in for a new battery']],ph:[
+ ['Pilot 01','iPhone 16','Unassigned','home'],['Pilot 02','iPhone 16 Pro','Maya','Dialer'],['Pilot 03','iPhone 15','Andre','Mail'],['Pilot 04','iPhone 15','Andre','Messages'],['Pilot 05','iPhone 16 Plus','Priya','Lock'],['Pilot 06','iPhone 15 Plus','Unassigned','off'],['Pilot 07','iPhone 16','Priya','Dialer']
+ ].map(a=>({name:a[0],model:a[1],who:a[2],scr:a[3],st:a[3]==='off'?'off':'ready',msgs:[],job:'',step:0}))};
+const word={ready:'Ready',busy:'Working',off:'In repair'};
+const people=()=>['Unassigned',...S.team.map(t=>t.n)],fillWho=()=>{$('who').innerHTML=people().map(x=>`<option>${esc(x)}</option>`).join('')};fillWho();
+const opts=l=>l.map(x=>`<option>${esc(x)}</option>`).join(''),fillJobs=()=>{const v=$('job').value;$('job').innerHTML=opts(Object.keys(jobs));if(v)$('job').value=v};fillJobs();
+$('queue').innerHTML=leads.map((l,i)=>`<li class="${i?'':'on'}"><span>${l[0]}, ${l[1]}</span><span>${i?'Waiting':'On call'}</span></li>`).join('');
+const log=t=>{S.log.unshift([now(),t]);S.log.length=Math.min(S.log.length,40)};
+function draw(){const p=S.ph[S.sel],off=p.st==='off';
+ $('rackh').textContent=S.ph.filter(x=>x.st!=='off').length+' of '+S.ph.length+' phones on';
+ const f=document.activeElement?.dataset?.i;
+ $('rack').innerHTML=S.ph.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===S.sel}"><span class="dot ${x.st}"></span><span>${x.name}<small>${x.model}, ${esc(x.who)}</small></span><span>${word[x.st]}</span></button>`).join('');
+ if(f)$('rack').children[f].focus({preventScroll:true});
+ $('view').innerHTML=`<div class="ph">${screen(p)}</div>`;$('cname').textContent=p.name+', '+p.model;$('who').value=p.who;
+ for(const b of['bhome','block','send'])$(b).disabled=p.st!=='ready';
+ $('run').disabled=!$('all').checked&&p.st!=='ready';
+ $('log').innerHTML=S.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join('');live()}
+$('rack').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;draw()}};
+const tap=e=>{const p=S.ph[S.sel],b=e.target.closest('[data-app]'),a=e.target.closest('[data-act]');if(p.st!=='ready')return;if(b){p.scr=b.dataset.app;log(p.scr==='home'?p.name+' went to the Home Screen':p.name+' opened '+(apps.find(a=>a[0]===p.scr)?.[1]||p.scr))}else if(a){const k=a.dataset.act,c=()=>leads[(p.lead||0)%4][0];if(k==='mail'){p.sent=1;log(p.name+' sent a follow-up email')}else{if(k!=='call'){log(p.name+' ended the call with '+c());p.lead=(p.lead||0)+1}p.call=k!=='end';if(p.call)log(p.name+' is calling '+c())}}else if(p.scr==='Lock')p.scr='home';else return;draw()};$('view').onclick=tap;
+$('bhome').onclick=()=>{S.ph[S.sel].scr='home';draw()};
+$('block').onclick=()=>{const p=S.ph[S.sel];p.scr='Lock';log(p.name+' locked');draw()};
+$('who').onchange=e=>{const p=S.ph[S.sel];p.who=e.target.value;log(p.who==='Unassigned'?p.name+' is free':p.who+' took '+p.name);draw()};
+$('send').onclick=()=>{const p=S.ph[S.sel],v=$('txt').value.trim();if(!v||p.st!=='ready')return;p.msgs.push(v);if(p.scr!=='Notes')p.scr='Messages';$('txt').value='';log('Typed on '+p.name);draw()};
+$('txt').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+$('all').onchange=draw;
+function step(p){setTimeout(()=>{p.step++;if(p.step>=jobs[p.job].length){p.st='ready';S.tasks.forEach(t=>{if(t.ph===p.name&&t.st==='running')t.st='done'});log(p.name+' finished: '+p.job)}else step(p);draw()},850+Math.random()*700)}
+$('run').onclick=()=>{const j=$('job').value,l=($('all').checked?S.ph:[S.ph[S.sel]]).filter(p=>p.st==='ready');if(!l.length)return;
+ l.forEach(p=>{p.job=j;p.step=0;p.st='busy';p.call=false;p.scr='Jobs';step(p)});log(j+' started on '+(l.length>1?l.length+' phones':l[0].name));draw()};
+/* use buttons open that app in the console */
+const free=()=>{if(S.ph[S.sel].st!=='ready')S.sel=Math.max(0,S.ph.findIndex(p=>p.st==='ready'));return S.ph[S.sel]};
+document.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const p=free();if(p.st==='ready')p.scr=b.dataset.try;draw()});
+/* automation builder */
+$('fwhen').innerHTML=opts(Object.keys(W));$('fai').innerHTML=opts(A);$('fdo').innerHTML=opts(Object.keys(D));
+const say=()=>{$('fsay').textContent=$('fwhen').value+'. '+$('fai').value+' decides what to say or do. Then the iPhone acts: '+$('fdo').value.toLowerCase()+'.'};
+for(const i of['fwhen','fai','fdo'])$(i).onchange=say;
+$('frun').onclick=()=>{const w=$('fwhen').value,a=$('fai').value,d=$('fdo').value,j=w+': '+d.toLowerCase()+' with '+a;
+ S.jobs[j]=jobs[j]=[W[w],'Ask '+a,D[d],'Save it to the log'];fillJobs();$('job').value=j;$('all').checked=false;free();draw();$('run').click();$('console').scrollIntoView()};
+/* pricing: placeholder rates */
+const rate=[[1,4,129],[5,19,99],[20,100,84]],usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function price(){const n=S.n,r=rate.find(x=>n<=x[1]),each=r[2]*(S.yr?.8:1),pl=n===1?'iPhone':'iPhones';
+ $('n').textContent=n;$('nl').textContent=pl;$('range').value=n;$('mo').setAttribute('aria-pressed',!S.yr);$('yr').setAttribute('aria-pressed',S.yr);
+ $('tiers').innerHTML=rate.map(x=>`<div class="${x===r?'on':''}"><span>${x[0]} to ${x[1]} phones</span><span>${usd(x[2]*(S.yr?.8:1))} each a month</span></div>`).join('');
+ $('sums').innerHTML=`<div class="sum"><span>Each phone</span><span>${usd(each)} a month</span></div><div class="sum big"><span>${S.yr?'Billed yearly':'Each month'}</span><span>${usd(+(each*n*(S.yr?12:1)).toFixed(2))}</span></div>`;
+ $('order').textContent='Rent '+n+' '+pl;$('hgo').textContent='Rent '+n+' '+pl;for(const b of $('pick').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.n===n);$('msg').textContent='Prices are placeholders until launch.'}
+const setN=n=>{S.n=Math.max(1,Math.min(100,n));price()};
+$('less').onclick=()=>setN(S.n-1);$('more').onclick=()=>setN(S.n+1);$('range').oninput=e=>setN(+e.target.value);
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)setN(+b.dataset.n)};
+$('mo').onclick=()=>{S.yr=false;price()};$('yr').onclick=()=>{S.yr=true;price()};
+$('order').onclick=()=>{$('msg').textContent='Rentals open at launch. Nothing was charged or sent.'};
+/* dashboard */
+const P={list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3.500"/>',phone:'<rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M10.500 18h3"/>',bolt:'<path d="M13 2.500 5 13.500h6l-1 8 8-11h-6z"/>',grid:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',table:'<path d="M4 4h16v16H4zM4 10h16M10 4v16"/>',cols:'<path d="M4 4h16v16H4zM9.500 4v16M14.500 4v16"/>',ref:'<path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5"/>',chat:'<path d="M4 5h16v11H10l-5 4v-4H4z"/>',pen:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',wifi:'<path d="M3 9c5-5 13-5 18 0M6.500 13c3-3 8-3 11 0M12 18h.01" stroke-width="2.400"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-8 15-8 16 0"/>',eye:'<path d="M2 12c5-8 15-8 20 0-5 8-15 8-20 0z"/><circle cx="12" cy="12" r="3"/>',warn:'<path d="M12 4 2.500 20h19zM12 10v5M12 17.800v.1"/>',plus:'<path d="M12 5v14M5 12h14"/>',key:'<circle cx="8" cy="16" r="4.500"/><path d="m11.500 12.500 8-8M16 8l3 3"/>',tag:'<path d="M3 3h8l10 10-8 8L3 11z"/><path d="M8 8h.01" stroke-width="3"/>',book:'<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',send:'<path d="M20 5v8H5M9 9l-4 4 4 4"/>',out:'<path d="M10 3.500H5v17h5M15 8l4 4-4 4M19 12H9"/>',note:'<path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/>'};
+const T=[['dashboard','Devices','phone'],['my-automations','Automations','bolt'],['team','My Team','list'],['sops','SOP','list']];
+const ico=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[p]||p}</svg>`;
+let tab='',kb=false;const num=i=>'(555) 010-02'+(11+i*7),pid=i=>'PH-'+String(i+1).padStart(3,'0'),mac=i=>i<4?1:2;
+const ymd=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const renew=i=>{const n=12+i*2;return 'Renews '+new Date(Date.now()+n*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric'})+', '+n+' days'};
+const mail=n=>S.team.find(t=>t.n===n)?.e||'',sel=(id,l,v,x='')=>`<select id="${id}" ${x}>${l.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+const btn=(k,t,i='',c='',x='')=>`<button type="button" class="c ${c}" data-do="${k}" ${x}>${i?ico(i):''}${t}</button>`;
+const seg=(k,l,v)=>`<div class="group" role="group" aria-label="View">${l.map(o=>`<button type="button" class="c" data-do="${k}" data-v="${o[0]}" aria-pressed="${v===o[0]}" ${o[1]?'':`aria-label="${o[0]}" title="${o[0]}"`}>${o[2]?ico(o[2]):''}${o[1]}</button>`).join('')}</div>`;
+const sw=(k,t,v)=>`<button type="button" class="c" role="switch" data-do="${k}" aria-checked="${!!v}">${t}</button>`;
+const head=(t,p,x='')=>`<button type="button" class="c ghost" data-do="back">← Back</button><div class="top"><div><h1>${t}</h1>${p?`<p>${p}</p>`:''}</div>${x}</div>`;
+const V={
+dashboard(){const p=S.ph[S.open];if(!p)return head('Your phones','Open an iPhone to see and control its screen','<a class="c" href="#my-automations">'+ico('chat')+'Ask assistant</a>')+
+ `<div class="bar" style="justify-content:flex-end">${seg('view',[['list','List','list'],['grid','Grid','grid'],['table','Table','']],S.view)}${btn('refresh','Refresh','ref')}${sw('hm','Hide emails',S.hm)}${sw('hn','Hide phone numbers',S.hn)}</div>
+ <div class="stats" id="dstats"></div><p class="sum1 mono" id="dsum"></p><div class="bar" id="dchips"></div>
+ <div class="find"><input type="search" id="dq" aria-label="Search devices" placeholder="Search number, phone name or email" value="${esc(S.q)}">${sel('dst',['All status','Online','Offline'],S.st,'aria-label="Status"')}</div><div id="dgrid"></div>`;
+ return head(esc(p.name),p.model+', <span class="'+(S.hn?'hid':'')+'">'+num(S.open)+'</span>')+`<div class="live"><div><input id="dkeys" aria-label="Type on this iPhone" maxlength="120" autocomplete="off" tabindex="-1"><div id="dview" role="group" aria-label="Live screen"></div>
+ <div class="grid3">${btn('home','Home')}${btn('lock','Lock')}${btn('apps','Messages')}${btn('kb','Keyboard','','','id="dkb" aria-pressed="false"')}${btn('paste','Paste')}${btn('copy','Copy')}</div><p id="dsay" role="status" style="margin-top:12px;font-size:15px;min-height:48px;color:var(--mute)">Click the screen to tap it. Turn on Keyboard to type.</p></div>
+ <div class="stack2"><div class="panel"><h2>This iPhone</h2><label>Assigned to${sel('dwho',people(),p.who)}</label><label>Automation${sel('djob',Object.keys(jobs))}</label>${btn('run','Run automation','bolt','hot')}</div>
+ <div class="panel"><h2>Not working?</h2><p>Reconnect restarts the picture. If that doesn't help, reset the phone's connection.</p><div class="chips">${btn('recon','Reconnect')}${btn('reset','Reset this iPhone','','bad')}</div></div>
+ <div class="panel"><h2>Activity</h2><ul class="log" id="dlog"></ul></div></div></div>`},
+'my-automations'(){return head('Automations','Tell an iPhone what to do, in your own words')+`<div class="chat"><div class="thread" id="thread" role="log" aria-label="Conversation"></div>
+ <form class="box" id="cform"><textarea id="cmsg" rows="2" aria-label="Task" placeholder="Tell me what you want to do...">${esc(S.cmsg)}</textarea><div class="bar">${sel('cph',S.ph.map((p,i)=>[i,p.name]).filter(o=>S.ph[o[0]].st!=='off'),S.cph,'aria-label="iPhone"')}${sel('crt',['Run once','Every hour','Weekdays at 9 AM','Every day at 6 PM'],S.crt,'aria-label="Routine"')}<button class="c hot snd" aria-label="Send">${ico('send')}</button></div></form>
+ <div class="chips">${Object.keys(jobs).filter(j=>!/^SOP:|: /.test(j)).slice(0,4).map(j=>btn('ask',esc(j),'','sans',`data-j="${esc(j)}"`)).join('')}</div><small>Preview: replies are scripted, and no real AI or phone is connected.</small><div class="stack2" id="tasks"></div></div>`},
+team(){const t=S.team[S.tp]||S.team[0];return head('My Team','Share your team and keep each company separate')+`<div class="bar">${S.pan==='co'?`<form id="coform" class="bar" style="margin:0"><input id="coname" aria-label="Company name" maxlength="30" value="${esc(S.co)}" style="width:190px"><button class="c hot sans">Save</button></form>`:`<span class="c sans">Company: ${esc(S.co)}</span>${btn('pan','','pen','ghost','data-v="co" aria-label="Rename company"')}`}<span class="tabu">Employees</span>${btn('pan','Assign phones','phone','sans','data-v="assign"')}${btn('pan','Create login','key','sans','data-v="login"')}${btn('pan','Add employee','plus','sans hot','data-v="add"')}</div>
+ ${S.pan==='add'?`<form class="panel" id="tform" style="margin-bottom:14px"><h2>Add employee</h2><label>Name<input id="tname" maxlength="30" autocomplete="off"></label><label>Email<input id="tmail" type="email" maxlength="60" autocomplete="off"></label><div class="chips"><button class="c hot sans">Add employee</button>${btn('pan','Cancel','','sans','data-v=""')}</div></form>`:''}
+ ${S.pan==='login'?`<form class="panel" id="lform" style="margin-bottom:14px"><h2>Create login</h2><label>Employee${sel('lwho',S.team.filter(x=>x.r!=='Owner').map(x=>x.n))}</label><p>They'll get an email to choose their own password.</p><div class="chips"><button class="c hot sans">Send login</button>${btn('pan','Close','','sans','data-v=""')}</div><p id="dsay" role="status"></p></form>`:''}
+ ${S.pan==='assign'?`<div class="panel" style="margin-bottom:14px"><h2>Assign phones</h2><label>Employee${sel('awho',S.team.map((x,i)=>[i,x.n]),S.tp)}</label><div class="chips">${S.ph.map((p,j)=>`<button type="button" class="c" data-do="give" data-j="${j}" aria-pressed="${p.who===t.n}">${esc(p.name)}</button>`).join('')}</div><div>${btn('pan','Done','','sans','data-v=""')}</div></div>`:''}
+ <div class="tbl"><table><thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Phones</th><th></th></tr></thead><tbody>${S.team.map((x,i)=>{const l=S.ph.filter(p=>p.who===x.n).map(p=>esc(p.name));return`<tr><th scope="row">${esc(x.n)}</th><td>${x.r}</td><td class="m">${esc(x.e)}</td><td>${x.r==='Owner'?'All phones':l.join(', ')||'None'}</td><td>${x.r==='Owner'?'':btn('rm','Remove','','bad',`data-i="${i}" aria-label="Remove ${esc(x.n)}"`)}</td></tr>`}).join('')}</tbody></table></div>`},
+sops(){const x=S.sops[S.sop];if(x)return head('Edit SOP','Changes save as you type.')+`<div class="panel" style="max-width:760px"><label>Name<input id="st" maxlength="50" value="${esc(x.t)}"></label><label>Department${sel('sd',['No department',...S.deps],x.d)}</label><label>Label${sel('sl',['No label',...S.labs],x.l)}</label><label>Steps, one per line<textarea id="sb" rows="8">${esc(x.b)}</textarea></label><div class="chips">${btn('runsop','Run on an iPhone','bolt','hot sans')}${btn('delsop','Delete','','sans bad')}</div><p id="dsay" role="status"></p></div>`;
+ return head('SOP Manager','')+`<div class="bar"><span class="c sans">Company: ${esc(S.co)}</span></div><p class="sum1" id="scount"></p><div class="bar"><input type="search" id="sq" aria-label="Search SOPs" placeholder="Search SOPs..." value="${esc(S.sq)}" style="flex:1 1 180px;width:auto">${sel('slf',['All labels',...S.labs],S.slf,'aria-label="Filter by label" style="width:auto"')}${btn('pan','Manage labels','tag','sans','data-v="labs"')}</div>
+ <div class="bar">${seg('sview',[['Table','','table'],['List','','list'],['Grid','','grid'],['Board','','cols']],S.sview)}${btn('newsop','','plus','hot','aria-label="New SOP" title="New SOP"')}</div>
+ ${S.pan==='labs'||S.pan==='dep'?`<form class="panel" id="${S.pan}form" style="margin-bottom:12px"><h2>${S.pan==='labs'?'Manage labels':'Departments'}</h2><div class="chips">${S[S.pan==='labs'?'labs':'deps'].map((l,i)=>btn('dl',esc(l)+' ×','','',`data-i="${i}" aria-label="Remove ${esc(l)}"`)).join('')||'None yet.'}</div><label>Add a ${S.pan==='labs'?'label':'department'}<input id="addn" maxlength="24" autocomplete="off"></label><div class="chips"><button class="c hot sans">Add</button>${btn('pan','Done','','sans','data-v=""')}</div></form>`:''}
+ <div class="bar" style="flex-wrap:nowrap">${sel('sdf',[['','All SOPs, '+S.sops.length],...['No department',...S.deps].map(d=>[d,d+', '+S.sops.filter(o=>o.d===d).length])],S.sdf,'aria-label="Department"')}${btn('pan','','plus','','data-v="dep" aria-label="Manage departments" title="Manage departments"')}</div><div id="slist"></div>`}};
+const low=t=>t[0].toLowerCase()+t.slice(1),tell=t=>{const e=$('dsay');if(e)e.textContent=t};
+const card=o=>{const i=S.sops.indexOf(o);return`<button type="button" class="sop" data-do="sop" data-i="${i}"><b>${ico('book')}${esc(o.t||'Untitled SOP')}</b>${esc(o.d)}<span class="mono"><em style="font-style:normal">${esc(o.l)}</em>${o.u}</span></button>`};
+function live(){if($('vapp').hidden)return;const G=$('dgrid'),hm=S.hm?'hid':'',hn=S.hn?'hid':'';
+ if(G){const on=S.ph.filter(p=>p.st!=='off'),used=S.ph.filter(p=>p.mine||p.st==='busy'),as=S.ph.filter(p=>p.who!=='Unassigned');
+ $('dstats').innerHTML=[['Total phones',S.ph.length,'phone','var(--cy)'],['Online',on.length,'wifi','var(--lime)'],['In use',used.length,'user','#ff9500'],['Working',S.ph.filter(p=>p.st==='busy').length,'eye','var(--cy)'],['Needs attention',S.ph.length-on.length,'warn','#ff3b30']].map(x=>`<div><span class="mono"><i style="color:${x[3]};display:flex">${ico(x[2])}</i>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ $('dsum').innerHTML=`<b>${as.length}</b> of <b>${S.ph.length}</b> phones assigned to <b>${new Set(as.map(p=>p.who)).size}</b> people`;
+ const foc=document.activeElement,fk=foc?.closest?.('#dchips,#dgrid')&&[foc.dataset.do,foc.dataset.v,foc.dataset.i,foc.dataset.open];
+ $('dchips').innerHTML=['All','Assigned','Unassigned','In use','Needs attention'].map(f=>btn('flt',f,'','',`data-v="${f}" aria-pressed="${S.flt===f}"`)).join('')+'<span class="mono" style="flex-basis:100%;height:0"></span>'+[[0,'All Macs',S.ph.length],[1,'Mac 1',4],[2,'Mac 2',S.ph.length-4]].map(m=>btn('mac',m[1]+` <small>${m[2]}</small>`,'','',`data-v="${m[0]}" aria-pressed="${S.mac===m[0]}"`)).join('');
+ const busyEdit=foc&&G.contains(foc)&&/INPUT|TEXTAREA/.test(foc.tagName);
+ if(!busyEdit){const q=S.q.toLowerCase(),L=S.ph.map((p,i)=>[p,i]).filter(([p,i])=>(p.name+pid(i)+num(i)+p.who+mail(p.who)+p.model).toLowerCase().includes(q)&&(!S.mac||mac(i)===S.mac)&&(S.st==='All status'||(S.st==='Online')===(p.st!=='off'))&&({All:1,Assigned:p.who!=='Unassigned',Unassigned:p.who==='Unassigned','In use':p.mine||p.st==='busy','Needs attention':p.st==='off'})[S.flt]);
+ const st=p=>p.st==='off'?'<span class="bdg r">In repair</span>':p.st==='busy'?'<span class="bdg y">Working</span>':p.who==='Unassigned'?'<span class="bdg g">Available</span>':'<span class="bdg">Assigned</span>',go=(p,i)=>`<button type="button" class="c go2" data-open="${i}" ${p.st==='off'?'disabled':''}>${p.st==='off'?'Unavailable':p.mine?'Resume':'Start'}</button>`,who=p=>p.who==='Unassigned'?'Not assigned':`Assigned to <span class="${hm}">${esc(mail(p.who))}</span>`;
+ const one=([p,i])=>S.view==='list'?`<div class="rw"><div><strong>${esc(p.name)}</strong><br><small>${p.model}, <span class="${hn}">${num(i)}</span></small></div><div><small>${who(p)}</small></div>${st(p)}${go(p,i)}</div>`:
+ `<article class="dev ${p.mine?'on':''}"><div class="dh mono"><span>${pid(i)}</span>${st(p)}</div>${S.ren===i?`<label>Phone name<input id="rname" data-i="${i}" maxlength="24" value="${esc(p.name)}"></label>`:''}<div class="ph" inert>${screen({scr:p.st==='off'?'off':'home'})}</div><p class="as mono">${who(p)}</p>${go(p,i)}<div class="inf mono"><span>${ico('phone')}</span><div><h2>${esc(p.name)}</h2>${p.model}<br><span class="${hn}">${num(i)}</span></div>${btn('ren','','pen','ghost',`data-i="${i}" aria-label="Rename ${esc(p.name)}"`)}</div><div class="ft mono">${renew(i)}${btn('note','Notes','note','ghost',`data-i="${i}" aria-expanded="${S.note===i}"`)}</div>${S.note===i?`<textarea id="ntxt" data-i="${i}" rows="3" aria-label="Notes for ${esc(p.name)}" placeholder="Write a note">${esc(p.note||'')}</textarea>`:''}</article>`;
+ G.innerHTML=!L.length?'<p>No iPhones match. Try another filter or search.</p>':S.view==='table'?`<div class="tbl"><table><thead><tr><th>Phone</th><th>Status</th><th>Assigned to</th><th>Number</th><th>Model</th><th></th></tr></thead><tbody>${L.map(([p,i])=>`<tr><th scope="row">${esc(p.name)}</th><td>${st(p)}</td><td class="m"><span class="${hm}">${esc(mail(p.who))||'Not assigned'}</span></td><td class="m"><span class="${hn}">${num(i)}</span></td><td class="m">${p.model}</td><td>${go(p,i)}</td></tr>`).join('')}</tbody></table></div>`:[1,2].map(m=>{const l=L.filter(x=>mac(x[1])===m);return l.length?`<h2 class="sec">Mac ${m}, ${l.length} iPhone${l.length>1?'s':''}</h2><div class="${S.view==='list'?'rows':'devs'}">${l.map(one).join('')}</div>`:''}).join('')}
+ if(fk&&!busyEdit)[...$('page').querySelectorAll('button')].find(b=>b.dataset.do===fk[0]&&b.dataset.v===fk[1]&&b.dataset.i===fk[2]&&b.dataset.open===fk[3])?.focus({preventScroll:true})}
+ const p=S.ph[S.open];if($('dview')&&p){$('dview').innerHTML=`<div class="ph">${screen(p)}</div>`;$('page').querySelectorAll('[data-do=home],[data-do=lock],[data-do=apps],[data-do=kb],[data-do=paste],[data-do=run]').forEach(b=>b.disabled=p.st!=='ready')}
+ if($('dlog'))$('dlog').innerHTML=S.log.map(l=>`<li><time>${esc(l[0])}</time>${esc(l[1])}</li>`).join('');
+ if($('thread')){$('thread').innerHTML=S.chat.map(m=>`<p class="${m[0]}">${esc(m[1])}</p>`).join('');$('thread').scrollTop=1e6;$('tasks').innerHTML=S.tasks.map(t=>`<article class="task ${t.st}"><h2>${esc(t.t)}</h2><span class="s mono">${t.st}</span><div><small>iPhone</small>${esc(t.ph)}</div><div><small>${t.when==='Run once'?'Steps':'Runs '+low(t.when)}</small><ol>${t.steps.map(z=>`<li>${esc(z)}</li>`).join('')}</ol></div></article>`).join('')}
+ if($('slist')){const q=S.sq.toLowerCase(),L=S.sops.filter(o=>(o.t+o.b).toLowerCase().includes(q)&&(S.slf==='All labels'||o.l===S.slf)&&(!S.sdf||o.d===S.sdf));$('scount').textContent=L.length+(L.length===1?' SOP':' SOPs');
+ $('slist').innerHTML=!L.length?'<p>No SOPs here. Press + to write one.</p>':S.sview==='Board'?`<div class="cols">${['No department',...S.deps].map(d=>[d,L.filter(o=>o.d===d)]).filter(x=>x[1].length).map(x=>`<div><h2>${esc(x[0])}<span>${x[1].length}</span></h2>${x[1].map(card).join('')}</div>`).join('')}</div>`:S.sview==='Grid'?`<div class="devs">${L.map(card).join('')}</div>`:S.sview==='List'?`<div class="rows">${L.map(card).join('')}</div>`:`<div class="tbl"><table><thead><tr><th>Name</th><th>Department</th><th>Label</th><th>Updated</th><th></th></tr></thead><tbody>${L.map(o=>`<tr><th scope="row">${esc(o.t||'Untitled SOP')}</th><td class="m">${esc(o.d)}</td><td class="m">${esc(o.l)}</td><td class="m mono">${o.u}</td><td>${btn('sop','Open','','ghost',`data-i="${S.sops.indexOf(o)}"`)}</td></tr>`).join('')}</tbody></table></div>`}}
+function show(){kb=false;$('vapp').classList.toggle('slim',S.slim);$('side').innerHTML=`<div class="sh"><a class="logo" href="#top" aria-label="Pilot OS home"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M0 0h20v20H0z" fill="#1d1d1f"/></svg><span>Pilot OS<small>Rent a phone online</small></span></a><button id="fold" aria-label="${S.slim?'Expand':'Collapse'} menu" aria-expanded="${!S.slim}">${ico(S.slim?'<path d="m9 5 7 7-7 7"/>':'<path d="m15 5-7 7 7 7"/>')}</button></div>`+T.map(t=>`<a href="#${t[0]}" title="${t[1]}" ${t[0]===tab?'aria-current="page"':''}>${ico(t[2])}<span>${t[1]}</span></a>`).join('')+`<div class="me"><div><i>A</i><span><strong>Alex</strong><br><small>Sample account</small></span></div><a class="c" href="#sign-in" title="Sign out" aria-label="Sign out">${ico('out')}<span>Sign out</span></a></div>`;$('page').innerHTML=V[tab]();live()}
+const up0=()=>scrollTo({top:0,behavior:'instant'});
+function route(){const h=location.hash.slice(1),app=T.some(t=>t[0]===h),was=$('site').hidden;$('site').hidden=app||h==='sign-in';$('vsign').hidden=h!=='sign-in';$('vapp').hidden=!app;
+ if(app){if(tab&&tab!==h){S.pan='';S.sop=-1}tab=h;show();up0()}else{tab='';if(h==='sign-in'||!h||h==='top')up0();else if(was)$(h)?.scrollIntoView({behavior:'instant'})}}
+addEventListener('hashchange',route);
+$('side').onclick=e=>{if(e.target.closest('#fold')){S.slim=!S.slim;show();$('fold').focus();return}const a=e.target.closest('a');if(!a)return;if(innerWidth<=600)S.slim=true;S.open=-1;S.sop=-1;if(a.hash==='#'+tab)show();else $('vapp').classList.toggle('slim',S.slim)};
+$('sform').onsubmit=e=>{e.preventDefault();$('sform').reset();S.open=-1;location.hash='dashboard'};
+const go=(p,j)=>{S.sel=S.ph.indexOf(p);$('all').checked=false;draw();$('job').value=j;$('run').click()};
+const keep=(j,l)=>{S.jobs[j]=jobs[j]=l;fillJobs()};
+const add=(p,j,steps,when)=>{S.tasks.unshift({t:p.name+': '+j,ph:p.name,steps,when,st:when==='Run once'?'running':'scheduled'});S.tasks.length=Math.min(S.tasks.length,12);if(when==='Run once')go(p,j);else{log(j+' scheduled on '+p.name);draw()}};
+const words={call:'Call through the list',dial:'Call through the list',missed:'Text back missed calls',text:'Text back missed calls',email:'Send follow-up emails','follow-up':'Send follow-up emails',install:'Install the new test build',build:'Install the new test build'};
+function ask(m){const p=S.ph[+S.cph],k=jobs[m]?m:words[Object.keys(words).find(w=>m.toLowerCase().includes(w))];S.chat.push(['u',m]);
+ if(p.st!=='ready')S.chat.push(['a',p.name+' is still working. Pick another iPhone, or try again in a moment.']);
+ else{const steps=k?jobs[k]:['Unlock the iPhone','Open the right app','Do the task','Check the result'],j=k||m.slice(0,70);if(!k)keep(j,steps);S.chat.push(['a',p.name+(S.crt==='Run once'?' will do this now:\n':' will do this '+low(S.crt)+':\n')+steps.map((x,i)=>i+1+'. '+x).join('\n')]);add(p,j,steps,S.crt)}
+ S.cmsg='';if($('cmsg')){$('cmsg').value='';$('cmsg').focus({preventScroll:true})}live()}
+function keys(v,say){const p=S.ph[S.open];kb=v;$('dkb').setAttribute('aria-pressed',v);if(v){p.scr='Messages';draw();$('dkeys').value=p.draft||'';$('dkeys').focus({preventScroll:true})}else $('dkeys').blur();tell(say||(v?'Your keyboard is typing on the iPhone. Enter sends, Esc stops.':'Your keyboard is back in the browser.'))}
+$('page').onclick=e=>{const o=e.target.closest('[data-open]');if(o){S.open=S.sel=+o.dataset.open;const n=S.ph[S.open];if(!n.mine&&n.st==='ready')n.scr='home';n.mine=1;log('You opened '+S.ph[S.open].name);show();draw();up0();return}
+ if(e.target.closest('#dview')){S.sel=S.open;tap(e);if(kb)$('dkeys').focus({preventScroll:true});return}
+ const b=e.target.closest('[data-do]');if(!b)return;const p=S.ph[S.open],i=+b.dataset.i,k=b.dataset.do,v=b.dataset.v;
+ if(k==='back'){if(tab==='dashboard'&&p){S.open=-1;show()}else if(tab==='sops'&&S.sops[S.sop]){S.sop=-1;show()}else location.hash=tab==='dashboard'?'top':'dashboard'}
+ if(k==='view'||k==='sview'){S[k]=v;show();$('page').querySelector(`[data-do=${k}][data-v="${v}"]`).focus()}
+ if(k==='hm'||k==='hn'){S[k]=!S[k];b.setAttribute('aria-checked',S[k]);live()}
+ if(k==='refresh'){live();b.lastChild.textContent='Up to date';setTimeout(()=>{b.lastChild.textContent='Refresh'},1500)}
+ if(k==='flt'){S.flt=v;live()}if(k==='mac'){S.mac=+v;live()}
+ if(k==='ren'){S.ren=S.ren===i?-1:i;live();const r=$('rname');if(r){r.focus();r.select()}}
+ if(k==='note'){S.note=S.note===i?-1:i;live();$('ntxt')?.focus()}
+ if(k==='home'||k==='lock'||k==='apps'){p.scr={home:'home',lock:'Lock',apps:'Messages'}[k];draw()}
+ if(k==='kb')keys(!kb);if(k==='paste')keys(true,'Now press Cmd+V or Ctrl+V to paste onto the iPhone.');
+ if(k==='copy'){const m=p.msgs.at(-1);if(!m)tell('There is no sent message to copy yet.');else navigator.clipboard?.writeText(m).then(()=>tell('Copied the last message.'),()=>tell('Your browser blocked copying.'))}
+ if(k==='recon'||k==='reset'){tell(k==='recon'?'Reconnected. Your session is still open.':'Reset complete. Press Reconnect if the picture is still frozen.');log(p.name+(k==='recon'?' reconnected':' was reset'));if(k==='reset'&&p.st==='ready')p.scr='Lock';draw()}
+ if(k==='run')add(p,$('djob').value,jobs[$('djob').value],'Run once');if(k==='ask')ask(b.dataset.j);
+ if(k==='pan'){S.pan=S.pan===v?'':v;show();$('page').querySelector('form.panel input,form.panel select,#coname,.panel select')?.focus()}
+ if(k==='give'){const t=S.team[S.tp]||S.team[0],q=S.ph[+b.dataset.j];q.who=q.who===t.n?'Unassigned':t.n;log(q.who==='Unassigned'?q.name+' is free':t.n+' took '+q.name);show();draw();$('page').querySelector(`[data-do=give][data-j="${b.dataset.j}"]`)?.focus()}
+ if(k==='rm'){const t=S.team.splice(i,1)[0];S.tp=0;S.ph.forEach(q=>{if(q.who===t.n)q.who='Unassigned'});log(t.n+' was removed');fillWho();show();draw()}
+ if(k==='sop'){S.sop=i;S.pan='';show();up0()}
+ if(k==='newsop'){S.sops.push({t:'Untitled SOP',b:'First step',d:S.sdf||'No department',l:'No label',u:ymd()});S.sop=S.sops.length-1;S.pan='';show();$('st').select()}
+ if(k==='delsop'){S.sops.splice(S.sop,1);S.sop=-1;show()}
+ if(k==='dl'){const a=S.pan==='labs',n=S[a?'labs':'deps'].splice(i,1)[0];S.sops.forEach(o=>{if(a&&o.l===n)o.l='No label';if(!a&&o.d===n)o.d='No department'});if(S.slf===n)S.slf='All labels';if(S.sdf===n)S.sdf='';show()}
+ if(k==='runsop'){const x=S.sops[S.sop],l=x.b.split('\n').map(z=>z.trim()).filter(Boolean),t=x.t.trim();if(!t||!l.length)return tell('Add a name and at least one step first.');const q=S.ph.find(z=>z.st==='ready');if(!q)return tell('Every iPhone is busy. Try again in a moment.');keep('SOP: '+t,l);S.open=S.ph.indexOf(q);q.mine=1;add(q,'SOP: '+t,l,'Run once');location.hash='dashboard'}};
+$('page').oninput=e=>{const x=e.target,o=S.sops[S.sop],v=x.value;
+ if(x.id==='dkeys'){const p=S.ph[S.open];if(p.st==='ready'){p.draft=v;p.scr='Messages';draw()}}
+ if(x.id==='dq'){S.q=v;live()}if(x.id==='sq'){S.sq=v;live()}if(x.id==='cmsg')S.cmsg=v;if(x.id==='ntxt')S.ph[+x.dataset.i].note=v;
+ if(x.id==='st')o.t=v;if(x.id==='sb')o.b=v;if(o&&/^s[tb]$/.test(x.id))o.u=ymd()};
+$('page').onchange=e=>{const x=e.target,v=x.value,o=S.sops[S.sop];
+ if(x.id==='dwho'){const p=S.ph[S.open];p.who=v;log(v==='Unassigned'?p.name+' is free':v+' took '+p.name);draw()}
+ if(x.id==='dst'){S.st=v;live()}if(x.id==='cph')S.cph=+v;if(x.id==='crt')S.crt=v;if(x.id==='awho'){S.tp=+v;show();$('awho').focus()}
+ if(x.id==='slf'||x.id==='sdf'){S[x.id]=v;live()}if(x.id==='sd')o.d=v;if(x.id==='sl')o.l=v;
+ if(x.id==='rname'){const p=S.ph[+x.dataset.i];p.name=v.trim()||p.name;S.ren=-1;x.blur();draw()}};
+$('page').addEventListener('keydown',e=>{const t=e.target;
+ if(t.id==='cmsg'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('cform').requestSubmit()}
+ if(t.id==='rname'&&e.key==='Enter')t.blur();
+ if(t.id!=='dkeys')return;const p=S.ph[S.open];if(e.key==='Escape')keys(false);else if(e.key==='Enter'&&p.st==='ready'&&p.draft){p.msgs.push(p.draft);p.draft=t.value='';log('Typed on '+p.name);draw()}});
+$('page').onsubmit=e=>{e.preventDefault();const id=e.target.id;
+ if(id==='cform'){const m=$('cmsg').value.trim();if(m)ask(m)}
+ if(id==='coform'){S.co=$('coname').value.trim()||S.co;S.pan='';show()}
+ if(id==='lform')tell('Logins open at launch. No email was sent.');
+ if(id==='labsform'||id==='depform'){const a=S[S.pan==='labs'?'labs':'deps'],n=$('addn').value.trim();if(n&&!a.includes(n))a.push(n);show();$('addn').focus()}
+ if(id==='tform'){const n=$('tname').value.trim();if(!n)return $('tname').focus();if(people().some(x=>x.toLowerCase()===n.toLowerCase())){$('tname').setCustomValidity('That name is already on the team.');$('tname').reportValidity();$('tname').oninput=()=>$('tname').setCustomValidity('');return}
+ S.team.push({n,r:'Employee',e:$('tmail').value.trim()||'No email yet'});S.pan='';log(n+' joined the team');fillWho();show();draw()}};
+const boot=d=>{if(d?.ph&&d.jobs&&d.tasks){S=d;fillWho();Object.assign(jobs,S.jobs);fillJobs();for(const i of['fwhen','fai','fdo'])if(d[i])$(i).value=d[i];S.ph.forEach(p=>{if(p.st==='busy')step(p)});$('txt').value=d.txt||''}say();draw();price();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S,txt:$('txt').value,fwhen:$('fwhen').value,fai:$('fai').value,fdo:$('fdo').value}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
