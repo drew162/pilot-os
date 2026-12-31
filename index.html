@@ -599,7 +599,7 @@ for(const i of['fwhen','fai','fdo'])$(i).onchange=say;
 $('frun').onclick=()=>{const w=$('fwhen').value,a=$('fai').value,d=$('fdo').value,j=w+': '+d.toLowerCase()+' with '+a;
  S.jobs[j]=jobs[j]=[W[w],'Ask '+a,D[d],'Save it to the log'];fillJobs();$('job').value=j;$('all').checked=false;free();draw();$('run').click();$('console').scrollIntoView()};
 /* pricing: placeholder rates */
-const rate=[[1,4,119],[5,19,109],[20,100,99]],usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const rate=[[1,4,99],[5,19,89],[20,39,79],[40,100,74]],usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 function price(){const n=S.n,r=rate.find(x=>n<=x[1]),each=r[2]*(S.yr?.8:1),pl=n===1?'iPhone':'iPhones';
  $('n').textContent=n;$('nl').textContent=pl;$('range').value=n;$('mo').setAttribute('aria-pressed',!S.yr);$('yr').setAttribute('aria-pressed',S.yr);
  $('tiers').innerHTML=rate.map(x=>`<div class="${x===r?'on':''}"><span>${x[0]} to ${x[1]} phones</span><span>${usd(x[2]*(S.yr?.8:1))} each a month</span></div>`).join('');
